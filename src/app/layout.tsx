@@ -14,7 +14,7 @@ import { themeBootScript } from "@/lib/themes";
 export const metadata: Metadata = {
   title: "LYBRY — Stories worth lingering in",
   description:
-    "Curated books and interactive, choose-your-path storybooks. Free classics, honest reviews, and 65% to the creators you love.",
+    "A home for books, comics, interactive stories and the creators who bring them to life.",
   applicationName: "LYBRY",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "LYBRY" },
 };
