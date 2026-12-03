@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Alignment, Fit, Layout, useRive } from "@rive-app/react-webgl2";
 
 type RiveAnimationProps = {
@@ -8,7 +8,7 @@ type RiveAnimationProps = {
   stateMachine?: string;
   className?: string;
   label: string;
-  fallback?: React.ReactNode;
+  fallback?: ReactNode;
   autoplay?: boolean;
 };
 
