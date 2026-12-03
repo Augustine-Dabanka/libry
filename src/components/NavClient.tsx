@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import LibryIcon from "@/components/Icon";
 import GuestSync from "@/components/GuestSync";
 import GuestSaveBanner from "@/components/GuestSaveBanner";
+import BrandMark from "@/components/BrandMark";
 
 /* Shared Lucide icon presets: consistent geometry, with a filled active state. */
 type IconName = "home" | "browse" | "spark" | "compass" | "library" | "medal" | "pen" | "heart" | "cart" | "theme" | "cog" | "community" | "bell";
@@ -193,9 +194,7 @@ export default function NavClient({
     <>
       {/* ══════════ DESKTOP: Chrome-style vertical rail ══════════ */}
       <aside className="railnav" aria-label="Primary">
-        <a href="/home" className="rail-logo" title="Lybry — Home" aria-label="Lybry home">
-          L<span>.</span>
-        </a>
+        <a href="/home" className="rail-logo" title="LYBRY — Home" aria-label="LYBRY home"><BrandMark markOnly size={34} /></a>
 
         <nav className="rail-main">
           {PRIMARY.map((it) => {

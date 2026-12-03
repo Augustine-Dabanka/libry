@@ -12,16 +12,16 @@ import { getThemeSchedule } from "@/lib/themeSchedule";
 import { themeBootScript } from "@/lib/themes";
 
 export const metadata: Metadata = {
-  title: "Lybry — Stories worth lingering in",
+  title: "LYBRY — Stories worth lingering in",
   description:
-    "Curated books and interactive, choose-your-path storybooks. Free classics, honest reviews, and 65% to the creators you love.",
-  applicationName: "Lybry",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "Lybry" },
+    "A home for books, comics, interactive stories and the creators who bring them to life.",
+  applicationName: "LYBRY",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "LYBRY" },
 };
 
 // Light app chrome (Laterite palette) + safe-area-aware viewport so the installed PWA feels native.
 export const viewport: Viewport = {
-  themeColor: "#FFFCF7",
+  themeColor: "#F6F1E8",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
