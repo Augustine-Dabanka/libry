@@ -61,7 +61,7 @@ export default async function Landing() {
   return (
     <div className={s.page}>
       <div className={s.topbar}>
-        <b>Lybry is live in early access</b> — reading is free to start.{" "}
+        <b>LYBRY is live in early access</b> — reading is free to start.{" "}
         <a href="/onboarding">Create your free account →</a>
       </div>
 
@@ -96,7 +96,7 @@ export default async function Landing() {
               Stories worth <em>lingering</em> in.
             </h1>
             <p className={s.sub}>
-              Lybry is the home of interactive stories, creator voices, and
+              LYBRY is the home of interactive stories, creator voices, and
               communities that keep the story going — where readers come first
               and creators keep 65%.
             </p>
@@ -143,7 +143,7 @@ export default async function Landing() {
         <div className={`${s.wrap} ${s.earn}`}>
           <div className={s.secHead} style={{ marginBottom: 0 }}>
             <span className={s.eyebrow}>See it first</span>
-            <h2>Lybry in 15 seconds.</h2>
+            <h2>LYBRY in 15 seconds.</h2>
             <p>Pick what you like, make your bushbaby, start reading. No account needed for the first two.</p>
             <ul style={{ margin: "1.1rem 0 0", paddingLeft: "1.1rem", display: "grid", gap: "0.45rem", color: "var(--body)", fontWeight: 600 }}>
               <li>A real free sample of every book, at least 2,500 words.</li>
@@ -174,7 +174,7 @@ export default async function Landing() {
       <section id="comics" className={s.band} style={{ scrollMarginTop: 70 }}>
         <div className={s.wrap}>
           <div className={s.secHead} style={{ marginBottom: "1.4rem" }}>
-            <span className={s.eyebrow}>Explore Lybry</span>
+            <span className={s.eyebrow}>Explore LYBRY</span>
             <h2 style={{ margin: "0.4rem 0 0" }}>More than books.</h2>
           </div>
           <div className={s.exploreGrid}>
@@ -184,7 +184,7 @@ export default async function Landing() {
                 <span className={s.xtag}>Unlimited</span>
               </div>
               <div className={s.xbody}>
-                <h3>Lybry Unlimited</h3>
+                <h3>LYBRY Unlimited</h3>
                 <p>Keep a set number of books every month for one price. Try it free first. It never renews by itself.</p>
                 <span className={s.xlink}>See the plans →</span>
               </div>
@@ -247,7 +247,7 @@ export default async function Landing() {
       <section className={`${s.band} ${s.cardBg}`}>
         <div className={s.wrap}>
           <div className={s.secHead} style={{ textAlign: "center", marginInline: "auto" }}>
-            <span className={s.eyebrow}>Why Lybry</span>
+            <span className={s.eyebrow}>Why LYBRY</span>
             <h2>The bookstore that actually pays its writers.</h2>
             <p>Big platforms treat readers like a feed and writers like inventory. We built the opposite.</p>
           </div>
@@ -382,13 +382,13 @@ export default async function Landing() {
             <div className={s.step}>
               <b>2</b>
               <span>
-                <strong>Set your price</strong> — free, paid, or a free first chapter. You can also include a paid book in Lybry Unlimited.
+                <strong>Set your price</strong> — free, paid, or a free first chapter. You can also include a paid book in LYBRY Unlimited.
               </span>
             </div>
             <div className={s.step}>
               <b>3</b>
               <span>
-                <strong>Publish</strong> — it goes live instantly. Keep 65%; withdraw once you join the Lybry Partnership Program.
+                <strong>Publish</strong> — it goes live instantly. Keep 65%; withdraw once you join the LYBRY Partnership Program.
               </span>
             </div>
           </div>
@@ -409,7 +409,7 @@ export default async function Landing() {
           <div className={s.footGrid}>
             <div>
               <div className={s.footLogo}>
-                Lybry<span>.</span>
+                LYBRY<span>.</span>
               </div>
               <p className={s.footTag}>Stories worth lingering in.</p>
               <div className={s.news}>
@@ -447,7 +447,7 @@ export default async function Landing() {
           </div>
 
           <div className={s.footBar}>
-            <span>© 2026 Lybry. Operated by {operatorLine()}.</span>
+            <span>© 2026 LYBRY. Operated by {operatorLine()}.</span>
             <span>Crafted with care for readers &amp; writers.</span>
           </div>
         </div>
