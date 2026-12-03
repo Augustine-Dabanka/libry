@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Space+Grotesk:wght@500;700&family=Patrick+Hand&family=Righteous&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap');
 
 /* Partial Tailwind (preflight OFF, prefix tw-) — see tailwind.config.js. Adds
    tw-* utilities without a reset, so the custom CSS below is untouched. */
@@ -12,52 +12,52 @@
    page background, --stone is a card, --ivory is the main text. */
 :root {
   /* dark (opt-in) */
-  --charcoal: #17120F;
-  --stone: #221B17;
-  --stone-light: #2E2520;
-  --ivory: #F6EFE8;
-  --ivory-muted: #DCD1C7;
-  --gold: #E86A40;          /* brand: laterite (lifted for dark) */
-  --gold-hover: #F07B4F;
-  --gold-shade: #A8401C;    /* the "3D" bottom edge under brand buttons */
-  --on-gold: #17120F;       /* text on a brand fill */
-  --gold-tint: #3A2219;
-  --gold-hi: #F5B731;       /* streak / reward gold */
-  --terracotta: #E86A40;
-  --success: #3FB86B;
-  --danger: #F26B6B;
-  --muted: #A89C92;
-  --border: rgba(246, 239, 232, 0.10);
-  --edge: #3A302A;          /* card + secondary button bottom edge */
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --nav-bg: rgba(23, 18, 15, 0.94);
-  --footer-bg: #100C0A;
-  --sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --charcoal: #111114;
+  --stone: #1B1A1F;
+  --stone-light: #25232A;
+  --ivory: #F3EEE7;
+  --ivory-muted: #D5CEC5;
+  --gold: #D4775B;
+  --gold-hover: #E08A70;
+  --gold-shade: #8F4634;
+  --on-gold: #111114;
+  --gold-tint: #34221F;
+  --gold-hi: #D6AD61;
+  --terracotta: #D4775B;
+  --success: #62A77A;
+  --danger: #E17A7A;
+  --muted: #A49B91;
+  --border: rgba(243, 238, 231, 0.12);
+  --edge: #353139;
+  --shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+  --nav-bg: rgba(17, 17, 20, 0.94);
+  --footer-bg: #0C0C0F;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Literata', Georgia, 'Times New Roman', serif;
 }
 
 /* Light (the default look). */
 :root[data-theme="light"] {
-  --charcoal: #FFFCF7;      /* page: warm paper */
-  --stone: #FFFFFF;         /* cards / panels */
-  --stone-light: #F4EEE6;
-  --ivory: #1D1A17;         /* ink */
-  --ivory-muted: #3D3631;
-  --gold: #C8471F;          /* brand: laterite */
-  --gold-hover: #B53F1A;
-  --gold-shade: #8F2F12;
+  --charcoal: #F6F1E8;
+  --stone: #FFFCF7;
+  --stone-light: #EEE8DE;
+  --ivory: #24231F;
+  --ivory-muted: #514C45;
+  --gold: #B9573E;
+  --gold-hover: #A94D37;
+  --gold-shade: #843A2B;
   --on-gold: #FFFFFF;
-  --gold-tint: #FDEDE5;
-  --gold-hi: #B07A00;       /* reward gold, darkened for text on paper */
-  --terracotta: #C8471F;
-  --success: #15803D;
-  --danger: #C62828;
-  --muted: #6B625A;
-  --border: #EDE6DC;
-  --edge: #E3DAD0;
-  --shadow: 0 8px 24px rgba(29, 26, 23, 0.08);
-  --nav-bg: rgba(255, 252, 247, 0.96);
-  --footer-bg: #F4EEE6;
+  --gold-tint: #F2E1DA;
+  --gold-hi: #95671B;
+  --terracotta: #B9573E;
+  --success: #267448;
+  --danger: #B83C3C;
+  --muted: #827D73;
+  --border: #E5DDD1;
+  --edge: #DED5C9;
+  --shadow: 0 10px 28px rgba(36, 35, 31, 0.07);
+  --nav-bg: rgba(246, 241, 232, 0.96);
+  --footer-bg: #EEE8DE;
 }
 
 /* Reader accents (Settings > Accent colour). Brand stays --gold; --accent
@@ -2770,4 +2770,29 @@ body {
   .st-tabs { top: calc(48px + env(safe-area-inset-top, 0px)); }
   .hub-grid, .hub-main { min-height: 0; }
   .section { scroll-margin-top: calc(52px + env(safe-area-inset-top, 0px)); }
+}
+
+
+/* LYBRY identity foundation — editorial warmth with a cinematic dark mode. */
+.lybry-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  color: var(--ivory);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lybry-brand__mark { display: block; flex: none; overflow: visible; }
+.lybry-brand__word {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.105em;
+  font-size: 1.08em;
+  line-height: 1;
+}
+.lybry-brand--mark-only { gap: 0; }
+.lybry-brand--compact .lybry-brand__word { letter-spacing: 0.08em; }
+.lybry-brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .lybry-brand, .lybry-brand * { transition: none !important; animation: none !important; }
 }
