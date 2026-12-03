@@ -11,6 +11,7 @@ import { type Book } from "@/lib/types";
 import s from "./landing.module.css";
 import PreviewClip from "@/components/PreviewClip";
 import LandingThemeToggle from "@/components/LandingThemeToggle";
+import BrandMark from "@/components/BrandMark";
 
 // Public marketing landing. Signed-in users are sent straight to their app home.
 export default async function Landing() {
@@ -66,9 +67,7 @@ export default async function Landing() {
 
       <nav className={s.nav}>
         <div className={s.navIn}>
-          <a href="/" className={s.logo}>
-            Lybry<span>.</span>
-          </a>
+          <a href="/" aria-label="LYBRY home"><BrandMark /></a>
           <div className={s.navLinks}>
             <a href="#features">Features</a>
             <a href="#interactive">Interactive</a>
