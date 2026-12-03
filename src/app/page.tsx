@@ -1,457 +1,191 @@
 import { redirect } from "next/navigation";
-import SocialIcons from "@/components/SocialIcons";
-import { operatorLine } from "@/lib/legal";
 import { createClient } from "@/lib/supabase/server";
 import StoryChoiceDemo from "@/components/StoryChoiceDemo";
 import CommunityCover from "@/components/CommunityCover";
-import Icon from "@/components/Icon";
 import MovingShelf from "@/components/MovingShelf";
+import LandingThemeToggle from "@/components/LandingThemeToggle";
+import BrandMark from "@/components/BrandMark";
 import { allowedRatings } from "@/lib/content";
 import { type Book } from "@/lib/types";
 import s from "./landing.module.css";
-import PreviewClip from "@/components/PreviewClip";
-import LandingThemeToggle from "@/components/LandingThemeToggle";
-import BrandMark from "@/components/BrandMark";
 
-// Public marketing landing. Signed-in users are sent straight to their app home.
+type Comm = {
+  id: number;
+  slug: string;
+  name: string;
+  description: string | null;
+  emoji: string | null;
+  cover_url: string | null;
+  member_count: number;
+};
+
 export default async function Landing() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
   if (user) redirect("/home");
 
-  // Real, DB-derived platform figures — never hardcode counts (spec §22/§23).
-  let freeCount = 0;
-  let publishedCount = 0;
-  {
-    const pub = await supabase.from("books").select("id", { count: "exact", head: true }).eq("is_published", true);
-    publishedCount = pub.count ?? 0;
-    const free = await supabase.from("books").select("id", { count: "exact", head: true }).eq("is_published", true).or("price.is.null,price.lte.0");
-    freeCount = free.count ?? 0;
-  }
-
-  // Free, all-ages books for the moving shelf (guests can open any of them).
   let shelf: Book[] = [];
-  {
-    const { data } = await supabase
-      .from("books")
-      .select("id, title, author, price, type, is_free, age_rating, rating, category, cover_url")
-      .eq("is_published", true)
-      .in("age_rating", allowedRatings(false))
-      .or("price.is.null,price.lte.0")
-      .order("rating", { ascending: false })
-      .limit(14);
-    if (data) shelf = data as Book[];
-  }
+  const { data: books } = await supabase
+    .from("books")
+    .select("id, title, author, price, type, is_free, age_rating, rating, category, cover_url")
+    .eq("is_published", true)
+    .in("age_rating", allowedRatings(false))
+    .or("price.is.null,price.lte.0")
+    .order("rating", { ascending: false })
+    .limit(12);
+  if (books) shelf = books as Book[];
 
-  // Popular communities for the marketing showcase (public read).
-  type Comm = { id: number; slug: string; name: string; description: string | null; emoji: string | null; cover_url: string | null; member_count: number };
   let communities: Comm[] = [];
-  {
-    const { data } = await supabase
-      .from("communities")
-      .select("id, slug, name, description, emoji, cover_url, member_count, is_official")
-      .order("is_official", { ascending: false })
-      .order("member_count", { ascending: false })
-      .limit(4);
-    if (data) communities = data as Comm[];
-  }
+  const { data: communityRows } = await supabase
+    .from("communities")
+    .select("id, slug, name, description, emoji, cover_url, member_count, is_official")
+    .order("is_official", { ascending: false })
+    .order("member_count", { ascending: false })
+    .limit(3);
+  if (communityRows) communities = communityRows as Comm[];
 
   return (
-    <div className={s.page}>
-      <div className={s.topbar}>
-        <b>LYBRY is live in early access</b> — reading is free to start.{" "}
-        <a href="/onboarding">Create your free account →</a>
+    <main className={s.page}>
+      <div className={s.announcement}>
+        <span>THE WORLD OF STORIES</span>
+        <span className={s.announcementDivider} />
+        <span>Read. Create. Belong.</span>
       </div>
 
-      <nav className={s.nav}>
-        <div className={s.navIn}>
-          <a href="/" aria-label="LYBRY home"><BrandMark /></a>
+      <nav className={s.nav} aria-label="Main navigation">
+        <div className={s.navInner}>
+          <a href="/" aria-label="LYBRY home" className={s.brand}><BrandMark /></a>
           <div className={s.navLinks}>
-            <a href="#features">Features</a>
-            <a href="#interactive">Interactive</a>
-            <a href="#creators">Creators</a>
-            <a href="/unlimited">Unlimited</a>
-            <a href="#communities">Communities</a>
-            <a href="#comics">Comics</a>
+            <a href="/catalog">Explore</a>
+            <a href="/comics">Comics</a>
+            <a href="/communities">Communities</a>
+            <a href="/creator">Creator studio</a>
           </div>
-          <div className={s.navRight}>
+          <div className={s.navActions}>
             <LandingThemeToggle />
-            <a href="/login" className={s.txt}>
-              Log in
-            </a>
-            <a href="/onboarding" className={`${s.btn} ${s.btnGold}`}>
-              Sign up
-            </a>
+            <a href="/login" className={s.login}>Log in</a>
+            <a href="/onboarding" className={s.navCta}>Join LYBRY <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </nav>
 
-      <header className={s.hero}>
-        <div className={`${s.wrap} ${s.heroIn}`}>
-          <div>
-            <span className={s.eyebrow}>Every story · every path · all yours</span>
-            <h1>
-              Stories worth <em>lingering</em> in.
-            </h1>
-            <p className={s.sub}>
-              LYBRY is the home of interactive stories, creator voices, and
-              communities that keep the story going — where readers come first
-              and creators keep 65%.
+      <section className={s.hero}>
+        <div className={s.heroGlow} aria-hidden="true" />
+        <div className={s.heroInner}>
+          <div className={s.heroCopy}>
+            <p className={s.kicker}><span /> A universe made of stories</p>
+            <h1>Get lost in a story.<br /><em>Find your world.</em></h1>
+            <p className={s.heroText}>
+              Discover books, comics and interactive worlds. Follow the voices
+              you love, share what moves you, or create something of your own.
             </p>
-            <div className={s.heroCta} style={{ marginTop: "1.7rem" }}>
-              <a className={`${s.btn} ${s.btnGold} ${s.btnLg}`} href="/onboarding">
-                Start your story
-              </a>
-              <a className={`${s.btn} ${s.btnGhost} ${s.btnLg}`} href="#preview">
-                ▶ See how it works
-              </a>
+            <div className={s.heroActions}>
+              <a href="/catalog" className={s.primaryButton}>Explore stories <span aria-hidden="true">↗</span></a>
+              <a href="/onboarding" className={s.secondaryButton}>Create your account</a>
             </div>
-            <div className={s.heroNote}>
-              <span className={s.dot} /> Free to start · 65% to creators · no card required
-            </div>
+            <p className={s.heroFootnote}>A home for readers, storytellers and curious minds.</p>
           </div>
-
-          <div style={{ display: "flex", justifyContent: "center" }}>
+          <div className={s.heroExperience}>
+            <div className={s.experienceLabel}>A story can take you anywhere</div>
             <StoryChoiceDemo />
+            <div className={s.experienceCaption}><span>01</span> Your choices shape the journey</div>
           </div>
         </div>
-      </header>
-
-      <div className={s.trust}>
-        <div className={`${s.wrap} ${s.trustIn}`}>
-          <div className={s.trustItem}>
-            <b>65%</b> to creators
-          </div>
-          {freeCount > 0 ? (
-            <div className={s.trustItem}>
-              <b>{freeCount.toLocaleString()}</b> free {freeCount === 1 ? "book" : "books"} to read
-            </div>
-          ) : null}
-          {publishedCount > 0 ? (
-            <div className={s.trustItem}>
-              <b>{publishedCount.toLocaleString()}</b> stories &amp; counting
-            </div>
-          ) : null}
-          <div className={s.trustItem}>Interactive, choose-your-path stories</div>
-        </div>
-      </div>
-
-      {/* Try before you sign up: 15 seconds of the real app. */}
-      <section id="preview" className={s.band} style={{ scrollMarginTop: 70 }}>
-        <div className={`${s.wrap} ${s.earn}`}>
-          <div className={s.secHead} style={{ marginBottom: 0 }}>
-            <span className={s.eyebrow}>See it first</span>
-            <h2>LYBRY in 15 seconds.</h2>
-            <p>Pick what you like, make your bushbaby, start reading. No account needed for the first two.</p>
-            <ul style={{ margin: "1.1rem 0 0", paddingLeft: "1.1rem", display: "grid", gap: "0.45rem", color: "var(--body)", fontWeight: 600 }}>
-              <li>A real free sample of every book, at least 2,500 words.</li>
-              <li>Interactive stories where your choices change the ending.</li>
-              <li>Unlimited free for 7 days. No card.</li>
-            </ul>
-            <a className={`${s.btn} ${s.btnGold} ${s.btnLg}`} href="/onboarding" style={{ marginTop: "1.3rem" }}>Try it now</a>
-          </div>
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <PreviewClip />
-          </div>
+        <div className={s.heroBottom}>
+          <span>BOOKS</span><i /> <span>COMICS</span><i /> <span>INTERACTIVE WORLDS</span><i /> <span>COMMUNITY</span>
         </div>
       </section>
 
-      {shelf.length >= 4 ? (
-        <section className={s.band} aria-label="Free books">
-          <div className={s.wrap}>
-            <div className={s.secHead} style={{ marginBottom: "1.4rem" }}>
-              <span className={s.eyebrow}>Free to read</span>
-              <h2 style={{ margin: "0.4rem 0 0" }}>Open any of these tonight.</h2>
-            </div>
-            <MovingShelf books={shelf} />
+      {shelf.length > 0 && (
+        <section className={s.shelfSection}>
+          <div className={s.sectionHead}>
+            <div><p className={s.kicker}>A good place to begin</p><h2>Stories waiting to be found.</h2></div>
+            <a href="/catalog" className={s.textLink}>Explore the library <span aria-hidden="true">↗</span></a>
           </div>
+          <MovingShelf books={shelf} />
         </section>
-      ) : null}
+      )}
 
-      {/* Explore rail: Unlimited + Comics + Interactive as cover-topped cards */}
-      <section id="comics" className={s.band} style={{ scrollMarginTop: 70 }}>
-        <div className={s.wrap}>
-          <div className={s.secHead} style={{ marginBottom: "1.4rem" }}>
-            <span className={s.eyebrow}>Explore LYBRY</span>
-            <h2 style={{ margin: "0.4rem 0 0" }}>More than books.</h2>
-          </div>
-          <div className={s.exploreGrid}>
-            <a href="/unlimited" className={s.xcard}>
-              <div className={s.xcover} style={{ background: "#FDEDE5", color: "#C8471F" }}>
-                <span className={s.xemoji}><Icon name="book" size={48} strokeWidth={1.4} /></span>
-                <span className={s.xtag}>Unlimited</span>
-              </div>
-              <div className={s.xbody}>
-                <h3>LYBRY Unlimited</h3>
-                <p>Keep a set number of books every month for one price. Try it free first. It never renews by itself.</p>
-                <span className={s.xlink}>See the plans →</span>
-              </div>
-            </a>
-            <a href="/comics" className={s.xcard}>
-              <div className={s.xcover} style={{ background: "#E6F0EC", color: "#2F6B5E" }}>
-                <span className={s.xemoji}><Icon name="comics" size={48} strokeWidth={1.4} /></span>
-                <span className={s.xtag}>Comics</span>
-              </div>
-              <div className={s.xbody}>
-                <h3>Comics</h3>
-                <p>Visual stories, infinite worlds. Read panel by panel, or all at once.</p>
-                <span className={s.xlink}>Explore comics →</span>
-              </div>
-            </a>
-            <a href="/catalog?type=Interactive" className={s.xcard}>
-              <div className={s.xcover} style={{ background: "#FBF0D9", color: "#8A5A00" }}>
-                <span className={s.xemoji}><Icon name="interactive" size={48} strokeWidth={1.4} /></span>
-                <span className={s.xtag}>Interactive</span>
-              </div>
-              <div className={s.xbody}>
-                <h3>Interactive stories</h3>
-                <p>Choose-your-path tales that branch with every decision — and end differently for everyone.</p>
-                <span className={s.xlink}>Start a path →</span>
-              </div>
-            </a>
-          </div>
+      <section className={s.worldsSection}>
+        <div className={s.worldsIntro}>
+          <p className={s.kicker}>One home. Many ways in.</p>
+          <h2>Follow the story<br /><em>wherever it leads.</em></h2>
+          <p>Some stories are read. Some are explored. Some are made together. Find the format that feels like yours.</p>
         </div>
-      </section>
-
-      {communities.length > 0 ? (
-        <section id="communities" className={`${s.band} ${s.cardBg}`} style={{ scrollMarginTop: 70 }}>
-          <div className={s.wrap}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "1rem", marginBottom: "1.4rem" }}>
-              <div>
-                <span className={s.eyebrow}>Find your people</span>
-                <h2 style={{ margin: "0.4rem 0 0" }}>Communities that keep the story going.</h2>
-              </div>
-              <a href="/communities" style={{ color: "var(--gold)", fontFamily: "var(--sans)", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>View all →</a>
-            </div>
-            <div className={s.commGrid}>
-              {communities.map((c) => (
-                <a key={c.id} href={`/c/${c.slug}`} className={s.commCard}>
-                  <div className={s.commCover}>
-                    <CommunityCover name={c.name} emoji={c.emoji} coverUrl={c.cover_url} />
-                  </div>
-                  <div className={s.commBody}>
-                    <div className={s.commName}>{c.name}</div>
-                    {c.description ? <p className={s.commDesc}>{c.description}</p> : null}
-                    {/* Small counts read as empty rooms: show the number only from 25 members. */}
-                    <div className={s.commMeta}>{c.member_count >= 25 ? <><Icon name="members" size={15} /> {c.member_count.toLocaleString()} members</> : "New community, join early"}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <section className={`${s.band} ${s.cardBg}`}>
-        <div className={s.wrap}>
-          <div className={s.secHead} style={{ textAlign: "center", marginInline: "auto" }}>
-            <span className={s.eyebrow}>Why LYBRY</span>
-            <h2>The bookstore that actually pays its writers.</h2>
-            <p>Big platforms treat readers like a feed and writers like inventory. We built the opposite.</p>
-          </div>
-          <div className={s.cards}>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="coins" size={24} /></div>
-              <h3>Writers get paid, openly</h3>
-              <p>65% of every sale, shown on a live dashboard, open to everyone from day one — not an invite-only trickle.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="members" size={24} /></div>
-              <h3>You own your readers</h3>
-              <p>Keep your followers — and actually see them, in a private subscriber list on your dashboard. Never a marketplace that quietly owns your audience.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="calm" size={24} /></div>
-              <h3>Calm, not a casino</h3>
-              <p>A quiet, curated place to read — no doomscroll, and no ads unless you choose to watch one for coins. Just the next good story.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="features" className={`${s.band} ${s.sky}`} style={{ scrollMarginTop: 70 }}>
-        <div className={s.wrap}>
-          <div className={s.secHead}>
-            <span className={s.eyebrow}>Discover</span>
-            <h2>Find your next favorite book.</h2>
-            <p>Browse the catalog, preview any book, and let honest reviews point the way — then read free with a free account.</p>
-          </div>
-          <div className={s.cards}>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="search" size={24} /></div>
-              <h3>Search &amp; shelves</h3>
-              <p>Search every title and author, filter by genre, and browse curated shelves — with a “readers also read” shelf on every book.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="star" size={24} /></div>
-              <h3>Reviews &amp; ratings</h3>
-              <p>Star ratings and honest reader reviews on every book, so you know what&apos;s worth your evening before you start.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="read" size={24} /></div>
-              <h3>Read it, then keep it</h3>
-              <p>A calm, page-turning reader — themes, type size, and your place kept on any device. A reading companion you can name helps with tricky words and synonyms, and you can download your own EPUB to read offline.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="chat" size={24} /></div>
-              <h3>A calm community</h3>
-              <p>Share what you&apos;re reading, follow the authors you love, and swap thoughts in a newest-first community feed — no algorithm, no doomscroll, just readers and writers.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="interactive" className={`${s.band} ${s.peach}`} style={{ scrollMarginTop: 70 }}>
-        <div className={s.wrap}>
-          <div className={s.secHead}>
-            <span className={s.eyebrow}>Interactive</span>
-            <h2>Choose-your-path storybooks.</h2>
-            <p>Every choice bends the tale — branching endings, and a paragraph comment tray with likes, replies and author pins that reads like your group chat.</p>
-          </div>
-          <div className={s.cards}>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="interactive" size={24} /></div>
-              <h3>Branch the story</h3>
-              <p>Tap a choice and the plot forks — try the live demo up in the hero.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="chat" size={24} /></div>
-              <h3>Talk in the margins</h3>
-              <p>Comment on any passage, like or reply to other readers, and watch the author join in — they wear a Creator badge and can pin the best thread.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="save" size={24} /></div>
-              <h3>Never lose your place</h3>
-              <p>The reader saves your spot as you go and picks up right where you left off, on any device.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${s.band} ${s.cardBg}`}>
-        <div className={s.wrap}>
-          <div className={s.secHead} style={{ textAlign: "center", marginInline: "auto" }}>
-            <span className={s.eyebrow}>The studio</span>
-            <h2>Write anything — from a novel to a comic.</h2>
-            <p>A Word-style editor for prose, a free-canvas designer for comics and handcrafted pages, and real branching tools for interactive stories.</p>
-          </div>
-          <div className={s.cards}>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="write" size={24} /></div>
-              <h3>A real writing editor</h3>
-              <p>Headings, images, callouts and shapes — lay your story out the way you picture it, then publish in a click.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="comics" size={24} /></div>
-              <h3>Comics &amp; handcrafted pages</h3>
-              <p>Drop art, text and panels anywhere on a page and arrange them by hand — not just walls of text.</p>
-            </div>
-            <div className={s.fcard}>
-              <div className={s.ic} style={{ color: "var(--gold)" }}><Icon name="interactive" size={24} /></div>
-              <h3>Branching stories</h3>
-              <p>Build choose-your-path tales with real forks and multiple endings — no code required.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="creators" className={`${s.band} ${s.peach}`} style={{ scrollMarginTop: 70 }}>
-        <div className={`${s.wrap} ${s.earn}`}>
-          <div>
-            <span className={s.eyebrow}>For creators</span>
-            <div className={s.big}>
-              65%<small>Yours on every sale</small>
-            </div>
-            <p className={s.sub} style={{ marginTop: "1.2rem", maxWidth: "40ch" }}>
-              Sell books and interactive stories, keep the majority, and see
-              who&apos;s actually reading you.
-            </p>
-            <a className={`${s.btn} ${s.btnGold} ${s.btnLg}`} href="/onboarding" style={{ marginTop: "1.3rem" }}>
-              Start creating
-            </a>
-          </div>
-          <div className={s.steps}>
-            <div className={s.step}>
-              <b>1</b>
-              <span>
-                <strong>Write</strong> — draft prose, comics or choose-your-path stories in the studio, or paste your manuscript.
-              </span>
-            </div>
-            <div className={s.step}>
-              <b>2</b>
-              <span>
-                <strong>Set your price</strong> — free, paid, or a free first chapter. You can also include a paid book in LYBRY Unlimited.
-              </span>
-            </div>
-            <div className={s.step}>
-              <b>3</b>
-              <span>
-                <strong>Publish</strong> — it goes live instantly. Keep 65%; withdraw once you join the LYBRY Partnership Program.
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${s.band} ${s.finalCta}`}>
-        <div className={s.wrap}>
-          <h2>Your next favorite read is waiting.</h2>
-          <a className={`${s.btn} ${s.btnGold} ${s.btnLg}`} href="/onboarding">
-            Start reading free
+        <div className={s.worldList}>
+          <a href="/catalog" className={s.worldCard}>
+            <span className={s.worldNumber}>01 / READ</span>
+            <span className={s.worldTitle}>Books &amp; serials</span>
+            <span className={s.worldDescription}>Find your next favourite voice, one chapter at a time.</span>
+            <span className={s.worldArrow}>↗</span>
+          </a>
+          <a href="/comics" className={s.worldCard}>
+            <span className={s.worldNumber}>02 / SEE</span>
+            <span className={s.worldTitle}>Comics</span>
+            <span className={s.worldDescription}>Visual storytelling, frame by frame.</span>
+            <span className={s.worldArrow}>↗</span>
+          </a>
+          <a href="/catalog?type=Interactive" className={s.worldCard}>
+            <span className={s.worldNumber}>03 / CHOOSE</span>
+            <span className={s.worldTitle}>Interactive stories</span>
+            <span className={s.worldDescription}>Step inside a story and decide what happens next.</span>
+            <span className={s.worldArrow}>↗</span>
+          </a>
+          <a href="/communities" className={s.worldCard}>
+            <span className={s.worldNumber}>04 / CONNECT</span>
+            <span className={s.worldTitle}>Communities</span>
+            <span className={s.worldDescription}>Meet readers and creators who love what you love.</span>
+            <span className={s.worldArrow}>↗</span>
           </a>
         </div>
       </section>
 
-      <footer className={s.footer}>
-        <div className={s.wrap}>
-          <div className={s.footGrid}>
-            <div>
-              <div className={s.footLogo}>
-                LYBRY<span>.</span>
-              </div>
-              <p className={s.footTag}>Stories worth lingering in.</p>
-              <div className={s.news}>
-                <span className={s.newsLabel}>Stay in the story</span>
-                <p className={s.newsText}>New releases, interactive drops and creator spotlights — a quiet note, now and then.</p>
-                <a className={`${s.btn} ${s.btnGold}`} href="/login?auth=signup" style={{ marginTop: "0.7rem" }}>
-                  Create an account →
-                </a>
-              </div>
-              <SocialIcons className={s.footSocial} />
-            </div>
-            <div>
-              <h4>Read</h4>
-              <a className="fx" href="/catalog">Browse the catalog</a>
-              <a className="fx" href="/discover?filter=interactive">Interactive stories</a>
-              <a className="fx" href="/discover?filter=free">Free to read</a>
-              <a className="fx" href="/unlimited">Premium (Unlimited)</a>
-              <a className="fx" href="/my-library">My Library</a>
-            </div>
-            <div>
-              <h4>Create</h4>
-              <a className="fx" href="/creator">Become a creator</a>
-              <a className="fx" href="/creator/opportunities">Creator opportunities</a>
-              <a className="fx" href="/creator-hub/docs?tab=guidelines">Publishing guidelines</a>
-              <a className="fx" href="/creator-hub/docs?tab=analytics">Creator Hub</a>
-            </div>
-            <div>
-              <h4>Legal</h4>
-              <a className="fx" href="/contact">Contact</a>
-              <a className="fx" href="/terms">Terms of Service</a>
-              <a className="fx" href="/privacy">Privacy Policy</a>
-              <a className="fx" href="/cookies">Cookie Policy</a>
-              <a className="fx" href="/refunds">Refund Policy</a>
-            </div>
+      {communities.length > 0 && (
+        <section className={s.communitySection}>
+          <div className={s.sectionHead}>
+            <div><p className={s.kicker}>Stories bring us together</p><h2>Find your people.</h2></div>
+            <a href="/communities" className={s.textLink}>All communities <span aria-hidden="true">↗</span></a>
           </div>
+          <div className={s.communityGrid}>
+            {communities.map((community, index) => (
+              <a key={community.id} href={`/c/${community.slug}`} className={s.communityCard}>
+                <div className={s.communityArt}><CommunityCover name={community.name} emoji={community.emoji} coverUrl={community.cover_url} /><span>0{index + 1}</span></div>
+                <div className={s.communityInfo}>
+                  <h3>{community.name}</h3>
+                  {community.description && <p>{community.description}</p>}
+                  <span>{community.member_count >= 25 ? `${community.member_count.toLocaleString()} members` : "A place to start something"}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
-          <div className={s.footBar}>
-            <span>© 2026 LYBRY. Operated by {operatorLine()}.</span>
-            <span>Crafted with care for readers &amp; writers.</span>
-          </div>
+      <section className={s.creatorSection}>
+        <div className={s.creatorMark}>L<span>.</span></div>
+        <div className={s.creatorCopy}>
+          <p className={s.kicker}>For the ones who make stories</p>
+          <h2>Your story deserves<br /><em>room to grow.</em></h2>
+          <p>Build a world, shape a chapter, draw a page or experiment with a new path. LYBRY gives creators a place to make and share their work.</p>
+          <a href="/creator" className={s.primaryButton}>Enter the creator studio <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className={s.creatorAside}>
+          <span>WRITE</span><b>→</b><span>MAKE</span><b>→</b><span>SHARE</span>
+          <p>Start with an idea.<br />See where it takes you.</p>
+        </div>
+      </section>
+
+      <footer className={s.footer}>
+        <div className={s.footerTop}>
+          <a href="/" aria-label="LYBRY home"><BrandMark /></a>
+          <p>Stories worth lingering in.</p>
+          <a href="/onboarding" className={s.footerCta}>Find your next world ↗</a>
+        </div>
+        <div className={s.footerBottom}>
+          <span>© {new Date().getFullYear()} LYBRY</span>
+          <div><a href="/catalog">Explore</a><a href="/creator">Create</a><a href="/communities">Communities</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
