@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 // Light app chrome (Laterite palette) + safe-area-aware viewport so the installed PWA feels native.
 export const viewport: Viewport = {
-  themeColor: "#FFFCF7",
+  themeColor: "#F6F1E8",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
