@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LandingHeroExperience from "@/components/LandingHeroExperience";
 import CommunityCover from "@/components/CommunityCover";
-import MovingShelf from "@/components/MovingShelf";
+import StoryDiscoverySection from "@/components/StoryDiscoverySection";
 import LandingThemeToggle from "@/components/LandingThemeToggle";
 import BrandMark from "@/components/BrandMark";
 import { allowedRatings } from "@/lib/content";
@@ -71,15 +71,7 @@ export default async function Landing() {
 
       <LandingHeroExperience books={shelf.slice(0, 3)} />
 
-      {shelf.length > 0 && (
-        <section className={s.shelfSection}>
-          <div className={s.sectionHead}>
-            <div><p className={s.kicker}>A good place to begin</p><h2>Stories waiting to be found.</h2></div>
-            <a href="/catalog" className={s.textLink}>Explore the library <span aria-hidden="true">↗</span></a>
-          </div>
-          <MovingShelf books={shelf} />
-        </section>
-      )}
+      <StoryDiscoverySection books={shelf} />
 
       <section className={s.worldsSection}>
         <div className={s.worldsIntro}>
