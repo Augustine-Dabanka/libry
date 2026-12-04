@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import StoryChoiceDemo from "@/components/StoryChoiceDemo";
+import LandingHeroExperience from "@/components/LandingHeroExperience";
 import CommunityCover from "@/components/CommunityCover";
 import MovingShelf from "@/components/MovingShelf";
 import LandingThemeToggle from "@/components/LandingThemeToggle";
@@ -69,32 +69,7 @@ export default async function Landing() {
         </div>
       </nav>
 
-      <section className={s.hero}>
-        <div className={s.heroGlow} aria-hidden="true" />
-        <div className={s.heroInner}>
-          <div className={s.heroCopy}>
-            <p className={s.kicker}><span /> A universe made of stories</p>
-            <h1>Get lost in a story.<br /><em>Find your world.</em></h1>
-            <p className={s.heroText}>
-              Discover books, comics and interactive worlds. Follow the voices
-              you love, share what moves you, or create something of your own.
-            </p>
-            <div className={s.heroActions}>
-              <a href="/catalog" className={s.primaryButton}>Explore stories <span aria-hidden="true">↗</span></a>
-              <a href="/onboarding" className={s.secondaryButton}>Create your account</a>
-            </div>
-            <p className={s.heroFootnote}>A home for readers, storytellers and curious minds.</p>
-          </div>
-          <div className={s.heroExperience}>
-            <div className={s.experienceLabel}>A story can take you anywhere</div>
-            <StoryChoiceDemo />
-            <div className={s.experienceCaption}><span>01</span> Your choices shape the journey</div>
-          </div>
-        </div>
-        <div className={s.heroBottom}>
-          <span>BOOKS</span><i /> <span>COMICS</span><i /> <span>INTERACTIVE WORLDS</span><i /> <span>COMMUNITY</span>
-        </div>
-      </section>
+      <LandingHeroExperience books={shelf.slice(0, 3)} />
 
       {shelf.length > 0 && (
         <section className={s.shelfSection}>
