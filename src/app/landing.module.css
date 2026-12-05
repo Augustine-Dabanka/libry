@@ -5,8 +5,8 @@
   --ink: #20242A;
   --muted: #62666B;
   --body: #62666B;
-  --accent: #D15A49;
-  --accent-deep: #A94336;
+  --accent: #B94738;
+  --accent-deep: #923A30;
   --line: #DEDAD1;
   --serif: var(--font-editorial, "Newsreader", Georgia, serif);
   min-height: 100vh;
@@ -93,7 +93,7 @@
 .footerBottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:20px; color:#958b80; font-size:10px; }
 .footerBottom div { display:flex; flex-wrap:wrap; gap:20px; }
 .footerBottom a:hover { color:#e5a18a; }
-:global(html[data-theme="dark"]) .page { --paper:#171A1F;--surface:#22262D;--ink:#F3F0E9;--muted:#B9BDC3;--body:#B9BDC3;--line:#373D46;background:var(--paper); }
+:global(html[data-theme="dark"]) .page { --paper:#171A1F;--surface:#22262D;--ink:#F3F0E9;--muted:#B9BDC3;--body:#B9BDC3;--accent:#E27A68;--accent-deep:#C96252;--line:#373D46;background:var(--paper); }
 :global(html[data-theme="dark"]) .page .nav { background:rgba(23,26,31,.94); }
 :global(html[data-theme="dark"]) .page .hero { background:#22262D; }
 :global(html[data-theme="dark"]) .page .heroGlow { background:radial-gradient(ellipse at 78% 48%,rgba(212,119,91,.17),transparent 38%); }
