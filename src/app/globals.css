@@ -42,6 +42,8 @@
   --font-interface: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-reading: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-inter: var(--font-interface);
+  --font-literata: var(--font-reading);
   --sans: var(--font-interface);
   --serif: var(--font-reading);
   --display: var(--font-editorial);
@@ -202,8 +204,8 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--display, var(--sans));
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 /* Book titles keep the literary serif — the half of the merge that stays Lybry */
 .book-info h3, .book3d-title, .hero-title-serif { font-family: var(--serif); font-weight: 600; }
