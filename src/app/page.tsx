@@ -8,6 +8,7 @@ import BrandMark from "@/components/BrandMark";
 import { allowedRatings } from "@/lib/content";
 import { type Book } from "@/lib/types";
 import s from "./landing.module.css";
+import "./landing-redesign.css";
 
 type Comm = {
   id: number;
