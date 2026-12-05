@@ -35,7 +35,7 @@ Use sentence case in editorial and marketing contexts. Do not force the tagline 
 | Raised surface | #EAE6DE | #2A3038 | Nested and hover surfaces |
 | Primary text | #20242A | #F3F0E9 | Headings and body |
 | Secondary text | #62666B | #B9BDC3 | Supporting copy |
-| Brand coral | #D15A49 | #E27A68 | Primary actions and emphasis |
+| Brand coral | #B94738 | #E27A68 | Accessible primary actions and emphasis |
 | Border | #DEDAD1 | #373D46 | Separators and outlines |
 | Soft sage | #788174 | #A8A99B | Supporting accent |
 | Antique sand | #B99D79 | #D5BFA0 | Editorial supporting accent |
