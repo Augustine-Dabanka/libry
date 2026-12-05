@@ -146,7 +146,7 @@ export default async function Landing() {
       <footer className={s.footer}>
         <div className={s.footerTop}>
           <a href="/" aria-label="LYBRY home"><BrandMark /></a>
-          <p>Stories worth lingering in.</p>
+          <p>Stories begin here. Worlds unfold.</p>
           <a href="/onboarding" className={s.footerCta}>Find your next world ↗</a>
         </div>
         <div className={s.footerBottom}>
