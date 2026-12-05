@@ -80,9 +80,9 @@
   --lybry-surface-raised: #EAE6DE;
   --lybry-text: #20242A;
   --lybry-text-muted: #62666B;
-  --lybry-accent: #D15A49;
-  --lybry-accent-hover: #BB4F40;
-  --lybry-accent-pressed: #A94336;
+  --lybry-accent: #B94738;
+  --lybry-accent-hover: #A94336;
+  --lybry-accent-pressed: #923A30;
   --lybry-accent-contrast: #FFFFFF;
   --lybry-border: #DEDAD1;
   --lybry-border-strong: #C9C4BA;
@@ -104,7 +104,7 @@
   --gold-hover: var(--lybry-accent-hover);
   --gold-shade: var(--lybry-accent-pressed);
   --on-gold: var(--lybry-accent-contrast);
-  --gold-tint: rgba(209, 90, 73, 0.10);
+  --gold-tint: rgba(185, 71, 56, 0.10);
   --gold-hi: var(--lybry-sand);
   --terracotta: var(--lybry-accent);
   --success: var(--lybry-success);
