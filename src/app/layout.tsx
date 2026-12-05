@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import BackgroundFX from "@/components/BackgroundFX";
 import AppFooter from "@/components/AppFooter";
 import HelpButton from "@/components/HelpButton";
 import CookieBanner from "@/components/CookieBanner";
@@ -47,7 +46,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <AppSplash />
         <SoundFX />
         <AmbienceHost />
-        <BackgroundFX />
         {children}
         <AppFooter />
         <HelpButton />
