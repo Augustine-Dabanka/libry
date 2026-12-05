@@ -155,10 +155,10 @@
 
 /* Landing hero — editorial typography meets a restrained cinematic stage. */
 :global(.lybry-hero) {
-  --hero-paper: #f1e9dd;
-  --hero-ink: #24231f;
-  --hero-muted: #6f685f;
-  --hero-accent: #b9573e;
+  --hero-paper: #F3F0E9;
+  --hero-ink: #20242A;
+  --hero-muted: #62666B;
+  --hero-accent: #B94738;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -192,7 +192,7 @@
 }
 :global(.lybry-hero__eyebrow-dot) { width:8px; height:8px; border-radius:50%; background:var(--hero-accent); box-shadow:0 0 0 5px rgba(185,87,62,.12); }
 :global(.lybry-hero__copy) h1 {
-  margin:0; font-family:var(--font-literata,Georgia,serif);
+  margin:0; font-family:var(--font-editorial,'Newsreader',Georgia,serif);
   font-size:clamp(58px,7.2vw,100px); font-weight:450; line-height:.98;
   letter-spacing:-.075em;
 }
@@ -260,15 +260,15 @@
 :global(.lybry-hero__glass-note) small { color:rgba(248,241,232,.72); font-size:9px; letter-spacing:.04em; }
 :global(.lybry-hero__art-foot) { margin:14px 4px 0; color:#82796e; font-size:8px; }
 :global(html[data-theme="dark"]) :global(.lybry-hero) {
-  --hero-paper:#151417; --hero-ink:#f3eee7; --hero-muted:#b7ada3;
-  --hero-accent:#d4775b; background:#151417; color:var(--hero-ink);
+  --hero-paper:#171A1F; --hero-ink:#F3F0E9; --hero-muted:#B9BDC3;
+  --hero-accent:#E27A68; background:#171A1F; color:var(--hero-ink);
 }
 :global(html[data-theme="dark"]) :global(.lybry-hero__topline),
 :global(html[data-theme="dark"]) :global(.lybry-hero__art-label),
 :global(html[data-theme="dark"]) :global(.lybry-hero__art-foot) { color:#aaa097; border-color:rgba(255,255,255,.12); }
 :global(html[data-theme="dark"]) :global(.lybry-hero__text-link) { color:#ded5ca; }
-:global(html[data-theme="dark"]) :global(.lybry-hero__primary) { background:#d4775b; color:#171311; }
-:global(html[data-theme="dark"]) :global(.lybry-hero__primary):hover { background:#e18b70; }
+:global(html[data-theme="dark"]) :global(.lybry-hero__primary) { background:#E27A68; color:#171A1F; }
+:global(html[data-theme="dark"]) :global(.lybry-hero__primary):hover { background:#ED927F; }
 @media(max-width:960px) {
   :global(.lybry-hero__grid) { grid-template-columns:1fr; gap:48px; min-height:0; padding:64px 30px 66px; }
   :global(.lybry-hero__copy) { max-width:760px; }
