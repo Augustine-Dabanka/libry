@@ -96,7 +96,8 @@ export function firstChapterExcerpt(content: string): { excerpt: string; truncat
   // target by silently including later chapters.
   if (/<section[^>]*class=["'][^"']*\bch\b/i.test(content)) {
     const secs = content.match(/<section[\s\S]*?<\/section>/gi) || [];
-    if (secs.length) return { excerpt: secs[0], truncated: secs.length > 1 };
+    const firstSection = secs[0];
+    if (firstSection) return { excerpt: firstSection, truncated: secs.length > 1 };
   }
 
   // Plain text chapters. Include any front matter before the first heading,
