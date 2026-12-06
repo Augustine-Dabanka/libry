@@ -384,7 +384,7 @@ export default function SignupFlow({
           cta={accountType === "writer" ? "Let's go to my studio" : "Let's go"}
           onGo={() => onFinish(accountType === "writer" ? "/creator" : dest)}
         />
-      ) : null}}
+      ) : null}
 
       {step === "details" ? (
         <p style={{ textAlign: "center", fontFamily: "var(--sans)", fontSize: "0.88rem", color: "var(--muted)", margin: "1rem 0 0" }}>
