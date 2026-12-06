@@ -28,12 +28,12 @@ export default function LandingHeroExperience({ books }: { books: HeroBook[] }) 
           <motion.p className="lybry-hero__description" {...reveal(0.22)}>Read something unforgettable. Step into a comic. Choose what happens next. Or make a world someone else can get lost in.</motion.p>
           <motion.div className="lybry-hero__actions" {...reveal(0.32)}>
             <a href="/catalog" className="lybry-hero__primary">Explore stories <ArrowUpRight size={17} strokeWidth={1.8} /></a>
-            <a href="/creator" className="lybry-hero__text-link">Create with LYBRY <span aria-hidden="true">↗</span></a>
+            <a href="/creator" className="lybry-hero__secondary">Create with LYBRY <span aria-hidden="true">↗</span></a>
           </motion.div>
           <motion.div className="lybry-hero__note" {...reveal(0.42)}><span className="lybry-hero__note-mark"><BookOpen size={15} /></span><span>For curious readers and the people who create.</span></motion.div>
         </div>
         <motion.div className="lybry-hero__art" {...reveal(0.2)} aria-label="Featured stories from the LYBRY library">
-          <div className="lybry-hero__art-topline"><span>01 — THE LYBRY LIBRARY</span><span>CURATED FOR YOU <Sparkles size={12} /></span></div>
+          <div className="lybry-hero__art-topline"><span>01 — THE LYBRY LIBRARY</span><span>FEATURED STORIES <Sparkles size={12} /></span></div>
           <div className="lybry-hero__stage">
             <div className="lybry-hero__stage-grid" aria-hidden="true" /><div className="lybry-hero__stage-index">A WORLD<br />OF ITS OWN</div>
             {second && <motion.div className="lybry-hero__book lybry-hero__book--second" animate={reduceMotion ? undefined : { y: [0,-5,0], rotate: [7,5.5,7] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(second)} alt="" /></motion.div>}
