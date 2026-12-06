@@ -16,7 +16,7 @@ const menus = [
       { label: "LYBRY Universe", detail: "Explore story worlds and reader communities", href: "/worlds", icon: "compass" as const },
       { label: "Comics", detail: "Visual stories, frame by frame", href: "/comics", icon: "image" as const },
       { label: "Interactive fiction", detail: "Stories shaped by your choices", href: "/catalog?type=Interactive", icon: "git-branch" as const },
-      { label: "Events & activities", detail: "Reading circles, launches and workshops", href: "/events", icon: "calendar-days" as const },
+      { label: "Events & activities", detail: "Reading circles, launches and workshops", href: "/events", icon: "calendar" as const },
     ],
   },
   {
@@ -32,7 +32,7 @@ const menus = [
     description: "Find readers and creators around the stories you love.",
     links: [
       { label: "Explore communities", detail: "Discover shared interests and story worlds", href: "/communities", icon: "users" as const },
-      { label: "LYBRY journal", detail: "News, product notes and creator stories", href: "/news", icon: "newspaper" as const },
+      { label: "LYBRY journal", detail: "News, product notes and creator stories", href: "/news", icon: "file-text" as const },
     ],
   },
 ];
