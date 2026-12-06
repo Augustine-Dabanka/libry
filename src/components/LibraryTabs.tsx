@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { formatPrice } from "@/lib/types";
+import { BookOpen, Bookmark, CheckCircle2, ShoppingBag } from "lucide-react";
+import { formatPrice, bookCover, genCover } from "@/lib/types";
 
 export type LibBook = {
   id: number | string;
@@ -9,125 +10,106 @@ export type LibBook = {
   author: string | null;
   type: string | null;
   price: number | null;
+  cover_url?: string | null;
   pct?: number;
 };
 
-type Tab = "reading" | "wishlist" | "purchased";
+type Tab = "reading" | "completed" | "wishlist" | "purchased";
 
-function ReadingCard({ b }: { b: LibBook }) {
-  const pct = b.pct ?? 0;
-  const done = pct >= 100;
+function Cover({ book }: { book: LibBook }) {
+  const src = bookCover(book) || genCover(book.title, book.author);
   return (
-    <div className="book-card" style={{ padding: "1.3rem", cursor: "default", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-      <a href={`/reader/${b.id}`} style={{ textDecoration: "none" }}>
-        <h3 style={{ marginBottom: "0.15rem" }}>{b.title}</h3>
-      </a>
-      <div style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.86rem" }}>{b.author || "Unknown author"}</div>
-      <div className="book-meta" style={{ marginTop: "0.1rem" }}>
-        <span className="price">{formatPrice(b.price)}</span>
-        {b.type ? <span className="badge">{b.type}</span> : null}
-      </div>
-      <div style={{ marginTop: "auto", paddingTop: "0.7rem" }}>
-        <div style={{ height: 6, borderRadius: 999, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-          <div style={{ height: "100%", width: `${Math.max(2, pct)}%`, background: "var(--accent)" }} />
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.55rem" }}>
-          <span style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.8rem" }}>{pct}% read</span>
-          <a href={`/reader/${b.id}`} style={{ color: "var(--gold)", fontFamily: "var(--sans)", fontSize: "0.85rem", fontWeight: 600 }}>
-            {done ? "Read again →" : "Continue reading →"}
-          </a>
-        </div>
-      </div>
+    <div style={{ width: 76, height: 112, flex: "0 0 76px", overflow: "hidden", borderRadius: 8, background: "var(--charcoal)", border: "1px solid var(--border)" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={`Cover of ${book.title}`} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
     </div>
   );
 }
 
-function SimpleCard({ b, cta }: { b: LibBook; cta: string }) {
+function BookCard({ book, mode }: { book: LibBook; mode: "reading" | "completed" | "saved" }) {
+  const pct = Math.max(0, Math.min(100, book.pct ?? 0));
+  const href = mode === "saved" ? `/book/${book.id}` : `/reader/${book.id}`;
+  const action = mode === "completed" ? "Read again" : mode === "saved" ? "View story" : "Continue reading";
   return (
-    <div className="book-card" style={{ padding: "1.3rem", cursor: "default", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-      <a href={`/book/${b.id}`} style={{ textDecoration: "none" }}>
-        <h3 style={{ marginBottom: "0.15rem" }}>{b.title}</h3>
-      </a>
-      <div style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.86rem" }}>{b.author || "Unknown author"}</div>
-      <div className="book-meta" style={{ marginTop: "0.1rem" }}>
-        <span className="price">{formatPrice(b.price)}</span>
-        {b.type ? <span className="badge">{b.type}</span> : null}
+    <article className="book-card" style={{ display: "flex", gap: "1rem", padding: "1rem", cursor: "default", minWidth: 0 }}>
+      <a href={href} aria-label={`${action}: ${book.title}`} style={{ display: "block", flex: "0 0 auto" }}><Cover book={book} /></a>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", minWidth: 0, flex: 1, gap: ".35rem" }}>
+        <a href={`/book/${book.id}`} style={{ textDecoration: "none", color: "var(--ivory)" }}>
+          <h3 style={{ fontFamily: "var(--serif)", fontSize: "1.08rem", lineHeight: 1.2, margin: 0 }}>{book.title}</h3>
+        </a>
+        <span style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: ".8rem" }}>{book.author || "Independent creator"}</span>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".4rem", marginTop: ".1rem" }}>
+          <span className="price">{formatPrice(book.price)}</span>
+          {book.type ? <span className="badge">{book.type}</span> : null}
+        </div>
+        {mode !== "saved" ? (
+          <div style={{ width: "100%", marginTop: "auto", paddingTop: ".35rem" }}>
+            <div role="progressbar" aria-label={`Reading progress for ${book.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} style={{ height: 5, borderRadius: 999, background: "var(--border)", overflow: "hidden" }}>
+              <div style={{ width: `${pct}%`, height: "100%", background: "var(--accent)", borderRadius: 999 }} />
+            </div>
+            <span style={{ color: "var(--muted)", font: "600 .72rem var(--sans)", display: "block", marginTop: ".35rem" }}>{pct}% {mode === "completed" ? "completed" : "read"}</span>
+          </div>
+        ) : null}
+        <a href={href} style={{ color: "var(--accent)", font: "700 .8rem var(--sans)", textDecoration: "none", marginTop: ".15rem" }}>{action} <span aria-hidden="true">→</span></a>
       </div>
-      <div style={{ marginTop: "0.7rem" }}>
-        <a href={`/reader/${b.id}`} style={{ color: "var(--gold)", fontFamily: "var(--sans)", fontSize: "0.85rem", fontWeight: 600 }}>{cta} →</a>
-      </div>
-    </div>
+    </article>
   );
 }
 
 export default function LibraryTabs({
   reading,
+  completed = [],
   wishlist,
   purchased,
   initialTab,
 }: {
   reading: LibBook[];
+  completed?: LibBook[];
   wishlist: LibBook[];
   purchased: LibBook[];
   initialTab?: Tab;
 }) {
   const [tab, setTab] = useState<Tab>(initialTab ?? "reading");
-
-  const tabs: { v: Tab; label: string; n: number }[] = [
-    { v: "reading", label: "Currently Reading", n: reading.length },
-    { v: "wishlist", label: "Wishlist", n: wishlist.length },
-    { v: "purchased", label: "Purchased", n: purchased.length },
+  const tabs: { value: Tab; label: string; count: number; Icon: typeof BookOpen }[] = [
+    { value: "reading", label: "Reading", count: reading.length, Icon: BookOpen },
+    { value: "completed", label: "Completed", count: completed.length, Icon: CheckCircle2 },
+    { value: "wishlist", label: "Saved", count: wishlist.length, Icon: Bookmark },
+    { value: "purchased", label: "Owned", count: purchased.length, Icon: ShoppingBag },
   ];
 
-  const tabBtn = (v: Tab): React.CSSProperties => ({
-    border: "none",
-    background: tab === v ? "var(--gold)" : "transparent",
-    color: tab === v ? "#20180a" : "var(--muted)",
-    fontFamily: "var(--sans)",
-    fontWeight: 700,
-    fontSize: "0.9rem",
-    padding: "0.5rem 1.1rem",
-    borderRadius: 999,
-    cursor: "pointer",
-  });
-
-  const empty = (title: string, body: React.ReactNode) => (
-    <div style={{ border: "1px solid var(--border)", borderRadius: 16, padding: "3rem 2rem", textAlign: "center", background: "var(--stone)" }}>
-      <p style={{ fontSize: "1.15rem", marginBottom: "0.5rem" }}>{title}</p>
-      <p style={{ color: "var(--muted)", maxWidth: 440, margin: "0 auto" }}>{body}</p>
-    </div>
-  );
+  const collections: Record<Tab, { items: LibBook[]; title: string; emptyTitle: string; emptyBody: string; icon: string }> = {
+    reading: { items: reading, title: "Pick up where you left off", emptyTitle: "Your reading shelf is clear.", emptyBody: "Open a published story and your progress will appear here automatically.", icon: "01" },
+    completed: { items: completed, title: "Stories you've finished", emptyTitle: "Your next finished story starts here.", emptyBody: "Completed books will collect here so you can revisit them any time.", icon: "02" },
+    wishlist: { items: wishlist, title: "Saved for another day", emptyTitle: "Keep a story close.", emptyBody: "Save stories from their detail pages and they will be waiting here.", icon: "03" },
+    purchased: { items: purchased, title: "Your owned stories", emptyTitle: "Your owned shelf is waiting.", emptyBody: "Stories you purchase will stay here, ready to revisit.", icon: "04" },
+  };
+  const active = collections[tab];
 
   return (
-    <>
-      <div style={{ display: "inline-flex", gap: "0.3rem", background: "var(--charcoal)", border: "1px solid var(--border)", borderRadius: 999, padding: "0.25rem", marginBottom: "1.8rem", flexWrap: "wrap" }}>
-        {tabs.map((t) => (
-          <button key={t.v} type="button" style={tabBtn(t.v)} onClick={() => setTab(t.v)}>
-            {t.label} ({t.n})
+    <section aria-label="Your library collections">
+      <div style={{ display: "flex", gap: ".45rem", flexWrap: "wrap", marginBottom: "1.5rem", borderBottom: "1px solid var(--border)", paddingBottom: ".85rem" }}>
+        {tabs.map(({ value, label, count, Icon }) => (
+          <button key={value} type="button" onClick={() => setTab(value)} aria-pressed={tab === value}
+            style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", border: tab === value ? "1px solid var(--accent)" : "1px solid var(--border)", background: tab === value ? "color-mix(in srgb,var(--accent) 13%,var(--stone))" : "transparent", color: tab === value ? "var(--ivory)" : "var(--muted)", font: "700 .82rem var(--sans)", padding: ".65rem .9rem", borderRadius: 999, cursor: "pointer" }}>
+            <Icon size={15} strokeWidth={1.8} aria-hidden="true" />{label}<span style={{ opacity: .7, fontVariantNumeric: "tabular-nums" }}>{count}</span>
           </button>
         ))}
       </div>
 
-      {tab === "reading" &&
-        (reading.length ? (
-          <div className="book-grid">{reading.map((b) => <ReadingCard key={b.id} b={b} />)}</div>
-        ) : (
-          empty("Nothing in progress.", <>Open a story from the <a href="/catalog" style={{ color: "var(--gold)" }}>catalog</a> and it shows up here as you read.</>)
-        ))}
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "1rem", marginBottom: "1rem" }}>
+        <div><span style={{ color: "var(--accent)", font: "700 .65rem var(--sans)", letterSpacing: ".14em" }}>SHELF {active.icon}</span><h3 style={{ color: "var(--ivory)", font: "500 clamp(1.35rem,2.5vw,1.8rem) var(--serif)", margin: ".25rem 0 0" }}>{active.title}</h3></div>
+        <a href="/worlds" style={{ color: "var(--accent)", font: "700 .78rem var(--sans)", textDecoration: "none", whiteSpace: "nowrap" }}>Explore worlds <span aria-hidden="true">↗</span></a>
+      </div>
 
-      {tab === "wishlist" &&
-        (wishlist.length ? (
-          <div className="book-grid">{wishlist.map((b) => <SimpleCard key={b.id} b={b} cta="View" />)}</div>
-        ) : (
-          empty("Your wishlist is empty.", <>Tap <strong>♡ Add to wishlist</strong> on any book to save it here.</>)
-        ))}
-
-      {tab === "purchased" &&
-        (purchased.length ? (
-          <div className="book-grid">{purchased.map((b) => <SimpleCard key={b.id} b={b} cta="Read" />)}</div>
-        ) : (
-          empty("You haven't purchased any books yet.", <>Premium books you buy will live here, ready to read on any device.</>)
-        ))}
-    </>
+      {active.items.length ? (
+        <div className="book-grid">{active.items.map((book) => <BookCard key={book.id} book={book} mode={tab === "reading" || tab === "completed" ? tab : "saved"} />)}</div>
+      ) : (
+        <div style={{ border: "1px solid var(--border)", borderRadius: 18, padding: "clamp(2rem,5vw,3.2rem) 1.5rem", textAlign: "center", background: "var(--stone)" }}>
+          <h3 style={{ font: "500 1.35rem var(--serif)", color: "var(--ivory)", margin: "0 0 .45rem" }}>{active.emptyTitle}</h3>
+          <p style={{ color: "var(--muted)", maxWidth: 430, margin: "0 auto 1rem", font: ".9rem/1.6 var(--sans)" }}>{active.emptyBody}</p>
+          <a href="/discover" className="btn btn-gold">Find a story</a>
+        </div>
+      )}
+    </section>
   );
 }
