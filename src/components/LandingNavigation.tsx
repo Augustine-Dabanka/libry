@@ -13,6 +13,7 @@ const menus = [
     description: "Find a world worth getting lost in.",
     links: [
       { label: "Stories & books", detail: "Novels, serials and new voices", href: "/catalog", icon: "book-open" as const },
+      { label: "LYBRY Universe", detail: "Explore story worlds and reader communities", href: "/worlds", icon: "compass" as const },
       { label: "Comics", detail: "Visual stories, frame by frame", href: "/comics", icon: "image" as const },
       { label: "Interactive fiction", detail: "Stories shaped by your choices", href: "/catalog?type=Interactive", icon: "git-branch" as const },
     ],
