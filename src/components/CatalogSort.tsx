@@ -21,7 +21,7 @@ export default function CatalogSort({ value }: { value: string }) {
       value={value}
       onChange={onChange}
       aria-label="Sort"
-      style={{ background: "var(--stone)", border: "1px solid var(--border)", borderRadius: 999, color: "var(--ivory)", fontFamily: "var(--sans)", padding: "0.6rem 0.7rem", outline: "none", cursor: "pointer" }}
+      className="catalog-sort"
     >
       <option value="">Sort: featured</option>
       <option value="rating">Top rated</option>
