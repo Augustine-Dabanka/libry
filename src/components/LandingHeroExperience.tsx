@@ -30,15 +30,15 @@ export default function LandingHeroExperience({ books }: { books: HeroBook[] }) 
             <a href="/catalog" className="lybry-hero__primary">Explore stories <ArrowUpRight size={17} strokeWidth={1.8} /></a>
             <a href="/creator" className="lybry-hero__secondary">Create with LYBRY <span aria-hidden="true">↗</span></a>
           </motion.div>
-          <motion.div className="lybry-hero__note" {...reveal(0.42)}><span className="lybry-hero__note-mark"><BookOpen size={15} /></span><span>For curious readers and the people who create.</span></motion.div>
+          <motion.div className="lybry-hero__note" {...reveal(0.42)}><span className="lybry-hero__note-mark"><BookOpen size={15} /></span><span>For curious readers and the people who create.</span><a className="lybry-hero__personalise" href="/onboarding">Personalise your discovery ↗</a></motion.div>
         </div>
         <motion.div className="lybry-hero__art" {...reveal(0.2)} aria-label="Featured stories from the LYBRY library">
           <div className="lybry-hero__art-topline"><span>01 — THE LYBRY LIBRARY</span><span>FEATURED STORIES <Sparkles size={12} /></span></div>
           <div className="lybry-hero__stage">
             <div className="lybry-hero__stage-grid" aria-hidden="true" /><div className="lybry-hero__stage-index">A WORLD<br />OF ITS OWN</div>
-            {second && <motion.div className="lybry-hero__book lybry-hero__book--second" animate={reduceMotion ? undefined : { y: [0,-5,0], rotate: [7,5.5,7] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(second)} alt="" /></motion.div>}
-            {third && <motion.div className="lybry-hero__book lybry-hero__book--third" animate={reduceMotion ? undefined : { y: [0,6,0], rotate: [-9,-7.5,-9] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(third)} alt="" /></motion.div>}
-            {featured && <motion.div className="lybry-hero__book lybry-hero__book--featured" animate={reduceMotion ? undefined : { y: [0,-7,0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(featured)} alt="" /></motion.div>}
+            {second && <motion.div className="lybry-hero__book lybry-hero__book--second" animate={reduceMotion ? undefined : { y: [0,-5,0], rotate: [7,5.5,7] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(second)} alt="" loading="eager" decoding="async" /></motion.div>}
+            {third && <motion.div className="lybry-hero__book lybry-hero__book--third" animate={reduceMotion ? undefined : { y: [0,6,0], rotate: [-9,-7.5,-9] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(third)} alt="" loading="eager" decoding="async" /></motion.div>}
+            {featured && <motion.div className="lybry-hero__book lybry-hero__book--featured" animate={reduceMotion ? undefined : { y: [0,-7,0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}><img src={coverFor(featured)} alt="" loading="eager" fetchPriority="high" decoding="async" /></motion.div>}
             <div className="lybry-hero__stage-caption"><span className="lybry-hero__caption-icon"><BookOpen size={15} /></span><span><strong>{featured?.title || "Your next favourite story"}</strong><small>{featured?.author ? `A story by ${featured.author}` : "Discover a world of new voices"}</small></span><span className="lybry-hero__caption-arrow"><ArrowUpRight size={17} /></span></div>
             <span className="lybry-hero__stage-coordinate">LYBRY / 001</span>
           </div>

@@ -71,7 +71,7 @@ export default async function Landing() {
 
       <section className={s.aboutSplit} aria-labelledby="about-lybry-title">
         <div className={s.aboutVisual}>
-          {leadCover ? <img src={leadCover} alt={leadStory ? `Cover of ${leadStory.title}` : "Featured LYBRY story"} /> : <div className={s.aboutVisualFallback}><BrandMark size={74} /><span>STORIES BEGIN HERE</span></div>}
+          {leadCover ? <img src={leadCover} alt={leadStory ? `Cover of ${leadStory.title}` : "Featured LYBRY story"} loading="lazy" decoding="async" /> : <div className={s.aboutVisualFallback}><BrandMark size={74} /><span>STORIES BEGIN HERE</span></div>}
           <span className={s.aboutVisualIndex}>LYBRY / THE OPEN STORY WORLD</span>
         </div>
         <div className={s.aboutCopy}>
