@@ -199,3 +199,28 @@
   .chevron, .dropdownLink, .join, .mobileJoin { transition: none; }
   .dropdown { animation: none; }
 }
+
+
+/* Navigation inherits the same surface and border tokens as the application. */
+.nav {
+  border-color: var(--lybry-border, var(--line));
+  background: var(--lybry-nav, rgba(243,240,233,.96));
+}
+.dropdown, .mobilePanel {
+  background: var(--lybry-surface, var(--surface));
+  border-color: var(--lybry-border, var(--line));
+}
+.linkIcon { border-color: var(--lybry-border, var(--line)); }
+.join, .mobileJoin {
+  background: var(--lybry-accent, var(--accent));
+  color: var(--lybry-accent-contrast, #fffaf4);
+}
+.join:hover, .mobileJoin:hover {
+  background: var(--lybry-accent-pressed, var(--accent-deep));
+}
+html[data-theme="dark"] .nav { background: var(--lybry-nav, rgba(23,26,31,.96)); }
+html[data-theme="dark"] .dropdown,
+html[data-theme="dark"] .mobilePanel {
+  background: var(--lybry-surface, #22262d);
+  border-color: var(--lybry-border, #373d46);
+}
