@@ -260,8 +260,8 @@ export default async function Home() {
     <>
       <AppNav />
 
-      <section className="hero">
-        <div className="hero-content">
+      <section className="hero lybry-home-hero">
+        <div className="hero-content lybry-home-hero__content">
           <SmartGreeting name={firstName || "reader"} dob={myDob} />
           <p>We&apos;ve lined up beautiful, character-driven fiction — picked for you below.</p>
           <form className="hero-search" action="/search" method="get">
@@ -277,13 +277,13 @@ export default async function Home() {
             </a>
           </div>
         </div>
-        <div className="hero-art-wrap" style={{ width: "100%", maxWidth: 400, display: "flex", justifyContent: "center", flexShrink: 0 }}>
+        <div className="hero-art-wrap lybry-home-hero__art">
           <HeroArt />
         </div>
       </section>
 
-      <div className="section" style={{ paddingTop: "1.6rem", paddingBottom: 0 }}>
-        <div style={{ maxWidth: 680 }}>
+      <div className="section lybry-home-streak-section" style={{ paddingTop: "1.6rem", paddingBottom: 0 }}>
+        <div className="lybry-home-streak-wrap">
           <StreakCard />
         </div>
       </div>
