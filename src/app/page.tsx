@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import LandingHeroExperience from "@/components/LandingHeroExperience";
 import CommunityCover from "@/components/CommunityCover";
 import StoryDiscoverySection from "@/components/StoryDiscoverySection";
+import LandingDispatch from "@/components/LandingDispatch";
 import LandingNavigation from "@/components/LandingNavigation";
 import BrandMark from "@/components/BrandMark";
 import { allowedRatings } from "@/lib/content";
@@ -121,6 +122,8 @@ export default async function Landing() {
 
       <StoryDiscoverySection books={shelf} />
 
+      <LandingDispatch />
+
       {communities.length > 0 && (
         <section className={s.communitySection}>
           <div className={s.sectionHead}>
@@ -165,8 +168,8 @@ export default async function Landing() {
         <div className={s.footerColumns}>
           <div><strong>EXPLORE</strong><a href="/catalog">Books &amp; stories</a><a href="/comics">Comics</a><a href="/catalog?type=Interactive">Interactive fiction</a></div>
           <div><strong>CREATE</strong><a href="/creator">Creator studio</a><a href="/onboarding">Start creating</a></div>
-          <div><strong>COMMUNITY</strong><a href="/communities">Discover communities</a></div>
-          <div><strong>LYBRY</strong><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+          <div><strong>COMMUNITY</strong><a href="/communities">Discover communities</a><a href="/events">Events &amp; activities</a></div>
+          <div><strong>LYBRY</strong><a href="/news">News &amp; journal</a><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
         </div>
         <div className={s.footerBottom}>
           <span>© {new Date().getFullYear()} LYBRY</span>

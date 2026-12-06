@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import AppFooter from "@/components/AppFooter";
-import HelpButton from "@/components/HelpButton";
+import LybryCompanion from "@/components/LybryCompanion";
 import CookieBanner from "@/components/CookieBanner";
 import AppSplash from "@/components/AppSplash";
 import SoundFX from "@/components/SoundFX";
@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <AmbienceHost />
         {children}
         <AppFooter />
-        <HelpButton />
+        <LybryCompanion />
         <CookieBanner />
       </body>
     </html>
