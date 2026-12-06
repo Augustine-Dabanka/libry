@@ -105,8 +105,8 @@
 .join:hover { background: var(--accent-deep); transform: translateY(-1px); }
 .nav :global(.landing-theme-toggle) { color: var(--body); }
 @keyframes menu-enter {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 :global(html[data-theme="dark"]) .nav { background: rgba(23, 26, 31, .96); }
 :global(html[data-theme="dark"]) .dropdown { background: #22262d; border-color: #373d46; }
