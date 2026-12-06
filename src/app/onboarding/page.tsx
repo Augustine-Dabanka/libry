@@ -151,7 +151,6 @@ export default function OnboardingPage() {
   const [assessmentLevel, setAssessmentLevel] = useState(3);
   const [assessmentIndex, setAssessmentIndex] = useState(0);
   const [assessmentScore, setAssessmentScore] = useState(0);
-  const [assessmentChoice, setAssessmentChoice] = useState("take");
   const [assessmentResult, setAssessmentResult] = useState("Not assessed");
   const [selectedAssessmentAnswer, setSelectedAssessmentAnswer] = useState<number | null>(null);
   const [savedPrefs, setSavedPrefs] = useState<Record<string, string>>({});
