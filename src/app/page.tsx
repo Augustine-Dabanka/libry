@@ -165,7 +165,7 @@ export default async function Landing() {
         <div className={s.footerColumns}>
           <div><strong>EXPLORE</strong><a href="/catalog">Books &amp; stories</a><a href="/comics">Comics</a><a href="/catalog?type=Interactive">Interactive fiction</a></div>
           <div><strong>CREATE</strong><a href="/creator">Creator studio</a><a href="/onboarding">Start creating</a></div>
-          <div><strong>COMMUNITY</strong><a href="/communities">Discover communities</a><a href="/events">Events</a></div>
+          <div><strong>COMMUNITY</strong><a href="/communities">Discover communities</a></div>
           <div><strong>LYBRY</strong><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
         </div>
         <div className={s.footerBottom}>
