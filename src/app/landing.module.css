@@ -531,3 +531,8 @@
 .footerBottom { color: #958B80; }
 html[data-theme="dark"] .editorialSplit { background: #121519; }
 html[data-theme="dark"] .footer { background: #121519; }
+
+
+/* Keep the public footer's deliberate dark treatment despite the page token bridge. */
+.page .footer { background: #171A1F; color: #F3F0E9; }
+html[data-theme="dark"] .page .footer { background: #121519; color: #F3F0E9; }
