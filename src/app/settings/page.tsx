@@ -113,15 +113,15 @@ export default async function Settings() {
       {section("Font style", "Changes headings and buttons. Books keep their reading font. Saved on this device.", <FontStylePicker />)}
       {section("Interface style", "Change how panels, buttons and icons are drawn. Saved on this device.", <InterfaceStylePicker />)}
       {section("Accent color", "Colors your highlights, progress bars and tabs. The LYBRY orange stays on buttons and the logo. Saved on this device.", <AccentPicker />)}
-      {section("Genre looks", "Give Lybry the mood of what you read. Full palette in dark mode. Saved on this device.", <LookPicker />)}
+      {section("Genre looks", "Give LYBRY the mood of what you read. Full palette in dark mode. Saved on this device.", <LookPicker />)}
       {section("Floating background", "A gentle animation behind the app. Off by default.", <BackgroundPicker />)}
     </>
   );
 
   const sound = (
     <>
-      {section("Interface sounds", "Little clicks and taps as you use Lybry. Set to 0 to mute. Saved on this device.", <VolumeControl />)}
-      {section("Background sounds", "Ambience while you browse and read. The moving scene matches the sound. It keeps playing as you move around Lybry.", <AmbienceSettings />)}
+      {section("Interface sounds", "Little clicks and taps as you use LYBRY. Set to 0 to mute. Saved on this device.", <VolumeControl />)}
+      {section("Background sounds", "Ambience while you browse and read. The moving scene matches the sound. It keeps playing as you move around LYBRY.", <AmbienceSettings />)}
     </>
   );
 
@@ -144,7 +144,7 @@ export default async function Settings() {
         </div>
         <MatureToggle initial={showMature} />
       </div>
-      {section("Shared access", "Invite another reader to share your Lybry: reading together, one library.", <SharedAccess userId={user.id} myUsername={profile?.username || ""} initial={sharedWith} />)}
+      {section("Shared access", "Invite another reader to share your LYBRY: reading together, one library.", <SharedAccess userId={user.id} myUsername={profile?.username || ""} initial={sharedWith} />)}
     </>
   );
 
