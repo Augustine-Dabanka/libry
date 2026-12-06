@@ -5,12 +5,11 @@ import { createClient } from "@/lib/supabase/client";
 import { persistOnboardingPrefs } from "@/app/actions/auth";
 import TwoStepSetup from "@/components/TwoStepSetup";
 import SignupComplete from "@/components/SignupComplete";
-import { FontStylePicker, LayoutPicker } from "@/components/StylePrefs";
 import { play } from "@/lib/sound";
 
-// Sign-up as a short journey: New user ✓ → Details → Security → Customise → Complete.
+// Sign-up as a short journey: New user → Details → Security → Complete.
 // (If the project makes people confirm their email, a "check your inbox"
-// screen sits inside Details.) Security and Customise can both be skipped;
+// screen sits inside Details.) Security can be skipped;
 // everything in them is also in Settings.
 // "Account" is ticked from the start (they chose to join), so the bar opens at
 // 20%: real progress, shown, to pull them through the rest. Fields check
@@ -124,7 +123,7 @@ export default function SignupFlow({
         : userTaken === false ? { s: "ok", note: "Available" } : { s: "idle" },
       dob: age === null ? { s: "bad", note: "Enter your date of birth." }
         : age > 120 || age < 0 ? { s: "bad", note: "That date doesn't look right." }
-        : age < MIN_AGE ? { s: "bad", note: `You need to be at least ${MIN_AGE} to join Lybry.` } : { s: "ok" },
+        : age < MIN_AGE ? { s: "bad", note: `You need to be at least ${MIN_AGE} to join LYBRY.` } : { s: "ok" },
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) ? { s: "ok" } : { s: "bad", note: "Enter a valid email, like you@example.com." },
       password: password.length < 8 ? { s: "bad", note: "At least 8 characters." } : pwScore(password) < 2 ? { s: "bad", note: "Add numbers, symbols or capitals." } : { s: "ok" },
       pronouns: pronounChoice === "Custom" && (!pronounCustom.trim() || pronounCustom.trim().length > 24) ? { s: "bad", note: "Up to 24 characters." } : { s: "ok" },
