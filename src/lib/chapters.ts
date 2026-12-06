@@ -90,51 +90,47 @@ function takeParts(parts: string[], target: number): number {
 
 export function firstChapterExcerpt(content: string): { excerpt: string; truncated: boolean } {
   if (!content) return { excerpt: "", truncated: false };
-
-  // Rich HTML books compile each chapter into a <section class="ch">…</section>.
-  // Keep exactly the first chapter; do not extend the preview to hit a word
-  // target by silently including later chapters.
-  if (/<section[^>]*class=["'][^"']*\bch\b/i.test(content)) {
-    const secs = content.match(/<section[\s\S]*?<\/section>/gi) || [];
-    const firstSection = secs[0];
-    if (firstSection) return { excerpt: firstSection, truncated: secs.length > 1 };
-  }
-
-  // Plain text chapters. Include any front matter before the first heading,
-  // then stop at the next chapter/part heading.
-  const lines = content.split(/\r?\n/);
-  const headingRe = /^\s*(chapter|prologue|epilogue|part)\b/i;
-  const starts: number[] = [];
-  lines.forEach((line, index) => {
-    if (headingRe.test(line)) starts.push(index);
-  });
-  if (starts.length >= 2) {
-    return {
-      excerpt: lines.slice(0, starts[1]).join("\n").trim(),
-      truncated: true,
-    };
-  }
-
-  // With a single chapter heading, the whole document is that chapter.
-  if (starts.length === 1) return { excerpt: content, truncated: false };
-
-  // Legacy manuscripts without chapter headings have no reliable chapter
-  // boundary. Keep the established paragraph-safe opening excerpt.
   const total = wordCount(content);
   const target = sampleTarget(total);
+
+  // Rich HTML books compile each chapter into a <section class="ch">…</section>.
+  if (/<section[^>]*class=["'][^"']*\bch\b/i.test(content)) {
+    const secs = content.match(/<section[\s\S]*?<\/section>/gi) || [];
+    if (secs.length) {
+      const n = takeParts(secs, target);
+      return { excerpt: secs.slice(0, n).join("\n"), truncated: secs.length > n };
+    }
+  }
+
+  // Plain text with "Chapter …" headings: split into chapters (text before the
+  // first heading belongs to chapter 1).
+  const lines = content.split(/\r?\n/);
+  const headingRe = /^\s*chapter\b/i;
+  const starts: number[] = [];
+  lines.forEach((l, i) => {
+    if (headingRe.test(l)) starts.push(i);
+  });
+  if (starts.length >= 2) {
+    const bounds = [0, ...starts.slice(1), lines.length];
+    const parts: string[] = [];
+    for (let i = 0; i < bounds.length - 1; i++) parts.push(lines.slice(bounds[i], bounds[i + 1]).join("\n"));
+    const n = takeParts(parts, target);
+    const excerpt = parts.slice(0, n).join("\n").trim();
+    if (excerpt) return { excerpt, truncated: parts.length > n };
+  }
+
+  // No chapters: cut on the paragraph break nearest the target.
   if (total > target + 150) {
     const paras = content.split(/(\n\s*\n)/);
     let words = 0;
     let out = "";
-    for (const paragraph of paras) {
-      if (words >= target && /\S/.test(paragraph)) break;
-      out += paragraph;
-      words += wordCount(paragraph);
+    for (const p of paras) {
+      if (words >= target && /\S/.test(p)) break;
+      out += p;
+      words += wordCount(p);
     }
     const excerpt = out.trim();
-    if (excerpt && excerpt.length < content.trim().length) {
-      return { excerpt, truncated: true };
-    }
+    if (excerpt && excerpt.length < content.trim().length) return { excerpt, truncated: true };
   }
 
   return { excerpt: content, truncated: false };

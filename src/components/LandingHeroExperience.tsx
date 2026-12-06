@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, BookOpen, Search, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Sparkles } from "lucide-react";
 import { bookCover, genCover, type Book } from "@/lib/types";
 
 type HeroBook = Pick<Book, "id" | "title" | "author" | "cover_url" | "cover">;
@@ -26,12 +26,7 @@ export default function LandingHeroExperience({ books }: { books: HeroBook[] }) 
           <motion.p className="lybry-hero__eyebrow" {...reveal(0.04)}><span className="lybry-hero__eyebrow-dot" /> A DIFFERENT KIND OF STORY SPACE</motion.p>
           <motion.h1 id="lybry-hero-title" {...reveal(0.12)}>Stories are<br /><em>meant to</em> be<br />lived in.</motion.h1>
           <motion.p className="lybry-hero__description" {...reveal(0.22)}>Read something unforgettable. Step into a comic. Choose what happens next. Or make a world someone else can get lost in.</motion.p>
-          <motion.form className="lybry-hero__search" action="/search" method="get" {...reveal(0.28)}>
-            <Search size={19} strokeWidth={1.8} aria-hidden="true" />
-            <input name="q" type="search" placeholder="Search titles, authors, worlds…" aria-label="Search titles, authors and worlds" />
-            <button type="submit">Search</button>
-          </motion.form>
-          <motion.div className="lybry-hero__actions" {...reveal(0.34)}>
+          <motion.div className="lybry-hero__actions" {...reveal(0.32)}>
             <a href="/catalog" className="lybry-hero__primary">Explore stories <ArrowUpRight size={17} strokeWidth={1.8} /></a>
             <a href="/creator" className="lybry-hero__secondary">Create with LYBRY <span aria-hidden="true">↗</span></a>
           </motion.div>

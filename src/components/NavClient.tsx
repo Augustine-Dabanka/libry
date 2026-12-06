@@ -221,7 +221,6 @@ export default function NavClient({
                       <h6>Formats</h6>
                       <a href="/search"><LibryIcon name="search" size={16} /> Search</a>
                       <a href="/comics"><LibryIcon name="comics" size={16} /> Comics</a>
-                      <a href="/worlds">LYBRY Universe</a>
                       <a href="/catalog?type=Interactive"><LibryIcon name="interactive" size={16} /> Interactive</a>
                       <a href="/catalog?free=1">Free to read</a>
                       <a href="/catalog?paid=1">Premium</a>
@@ -308,7 +307,6 @@ export default function NavClient({
                 </div>
                 <a href="/home">Home</a>
                 <a href="/my-library">My Library</a>
-                <a href="/worlds">LYBRY Universe</a>
                 <a href="/achievements">Achievements</a>
                 <a href="/wallet">Wallet</a>
                 <a href="/creator">Creator Dashboard</a>
@@ -343,11 +341,7 @@ export default function NavClient({
             <LibryIcon name="search" size={20} />
           </a>
 
-          <button type="button" className="nav-icon-btn" onClick={toggleTheme} title={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-label={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
-            {activeTheme === "dark" ? <Moon size={20} strokeWidth={1.8} /> : <Sun size={20} strokeWidth={1.8} />}
-          </button>
-
-          <button type="button" className="nav-icon-btn" title="Cart" aria-label={`Cart, ${cartN} item${cartN === 1 ? "" : "s"}`} onClick={openCart} style={{ position: "relative" }}>
+          <button type="button" className="nav-icon-btn" onClick={toggleTheme} title={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-label={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>\n            {activeTheme === "dark" ? <Moon size={20} strokeWidth={1.8} /> : <Sun size={20} strokeWidth={1.8} />}\n          </button>\n\n          <button type="button" className="nav-icon-btn" title="Cart" aria-label={`Cart, ${cartN} item${cartN === 1 ? "" : "s"}`} onClick={openCart} style={{ position: "relative" }}>
             <Icon name="cart" />
             {cartN > 0 ? <span className="badge-count" style={{ position: "absolute", top: -4, right: -4 }}>{cartN}</span> : null}
           </button>
@@ -362,7 +356,6 @@ export default function NavClient({
                 <a href="/achievements">Achievements</a>
                 <a href="/notifications">Notifications{notifN > 0 ? ` (${notifN})` : ""}</a>
                 <a href="/my-library?tab=wishlist">Wishlist{wishN > 0 ? ` (${wishN})` : ""}</a>
-                <a href="/worlds">LYBRY Universe</a>
                 <a href="/wallet">Wallet</a>
                 <a href="/creator">Write / Creator</a>
                 <a href="/unlimited">Lybry Unlimited</a>

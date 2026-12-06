@@ -17,7 +17,6 @@ import { rankBooks, type BookSignals } from "@/lib/ranking";
 
 import Glyph from "@/components/Glyph";
 import SmartGreeting from "@/components/SmartGreeting";
-import HomeDispatch from "@/components/HomeDispatch";
 // Shelves are horizontal carousels now (compact cards, snap-scroll) so several
 // categories fit on one mobile screen. The .section wrapper keeps the gutter.
 function Shelf({ title, books, href = "/catalog" }: { title: string; books: Book[]; href?: string }) {
@@ -261,8 +260,8 @@ export default async function Home() {
     <>
       <AppNav />
 
-      <section className="hero lybry-home-hero">
-        <div className="hero-content lybry-home-hero__content">
+      <section className="hero">
+        <div className="hero-content">
           <SmartGreeting name={firstName || "reader"} dob={myDob} />
           <p>We&apos;ve lined up beautiful, character-driven fiction — picked for you below.</p>
           <form className="hero-search" action="/search" method="get">
@@ -278,13 +277,13 @@ export default async function Home() {
             </a>
           </div>
         </div>
-        <div className="hero-art-wrap lybry-home-hero__art">
+        <div className="hero-art-wrap" style={{ width: "100%", maxWidth: 400, display: "flex", justifyContent: "center", flexShrink: 0 }}>
           <HeroArt />
         </div>
       </section>
 
-      <div className="section lybry-home-streak-section" style={{ paddingTop: "1.6rem", paddingBottom: 0 }}>
-        <div className="lybry-home-streak-wrap">
+      <div className="section" style={{ paddingTop: "1.6rem", paddingBottom: 0 }}>
+        <div style={{ maxWidth: 680 }}>
           <StreakCard />
         </div>
       </div>
@@ -370,8 +369,6 @@ export default async function Home() {
           </div>
         </Reveal>
       ) : null}
-
-      <HomeDispatch />
 
       {books.length === 0 ? (
         <section className="section" style={{ paddingTop: "1.5rem" }}>
