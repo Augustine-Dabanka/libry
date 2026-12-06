@@ -318,3 +318,41 @@
   .openReadingInner p span { font-size: 10px; }
   .openReadingInner > a { grid-column: 2; justify-self: start; margin-top: 3px; }
 }
+
+
+/* Responsive quality pass: avoid clipped content and preserve readable grids. */
+.page {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.page > * { min-width: 0; }
+@media (min-width: 641px) and (max-width: 980px) {
+  .communityGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelfSection, .communitySection { padding-left: clamp(24px, 4vw, 38px); padding-right: clamp(24px, 4vw, 38px); }
+  .worldsSection { padding-left: clamp(24px, 4vw, 38px); padding-right: clamp(24px, 4vw, 38px); }
+  .creatorSection { padding-left: clamp(24px, 4vw, 38px); padding-right: clamp(24px, 4vw, 38px); }
+}
+@media (max-width: 680px) {
+  .openReading { padding-left: 16px; padding-right: 16px; }
+  .openReadingInner { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+  .openReadingInner > a { white-space: normal; }
+  .sectionHead { min-width: 0; }
+  .textLink { white-space: normal; }
+  .footerBottom div { gap: 12px 18px; }
+}
+@media (max-width: 380px) {
+  .announcement { gap: 8px; padding-left: 10px; padding-right: 10px; font-size: 7px; letter-spacing: .06em; }
+  .openReading { padding-left: 14px; padding-right: 14px; }
+  .openReadingInner { grid-template-columns: 20px minmax(0, 1fr); gap: 9px; }
+  .openReadingInner strong { font-size: 16px; }
+  .openReadingInner p span { font-size: 10px; }
+  .worldsSection, .creatorSection { padding-left: 16px; padding-right: 16px; }
+  .worldCard { grid-template-columns: 58px minmax(0, 1fr) 16px; gap: 7px 9px; }
+  .worldTitle { font-size: 18px; }
+  .worldDescription { overflow-wrap: anywhere; }
+  .communitySection, .shelfSection { padding-left: 16px; padding-right: 16px; }
+  .creatorCopy h2 { font-size: clamp(38px, 12vw, 44px); }
+  .footer { padding-left: 16px; padding-right: 16px; }
+  .footerBottom div { gap: 10px 14px; }
+}
