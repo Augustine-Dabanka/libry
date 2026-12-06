@@ -441,3 +441,38 @@
 @media(prefers-reduced-motion:reduce) {
   .pathwayCard,.featureCard { transition:none; }
 }
+
+
+/* Shared design-system bridge: the marketing surface follows the same live
+   light/dark tokens as the signed-in product without changing its editorial
+   layout, spacing, typography or component architecture. */
+.page {
+  --paper: var(--lybry-bg, #F3F0E9);
+  --surface: var(--lybry-surface, #FFFFFF);
+  --ink: var(--lybry-text, #20242A);
+  --muted: var(--lybry-text-muted, #62666B);
+  --body: var(--lybry-text-muted, #62666B);
+  --accent: var(--lybry-accent, #B94738);
+  --accent-deep: var(--lybry-accent-pressed, #923A30);
+  --line: var(--lybry-border, #DEDAD1);
+  background: var(--paper);
+  color: var(--ink);
+}
+.page .announcement { background: var(--lybry-footer, #EAE6DE); color: var(--lybry-text, #20242A); }
+.page .announcement span:first-child { color: var(--lybry-accent, #B94738); }
+.page .nav { background: var(--lybry-nav, rgba(243,240,233,.94)); }
+.page .hero { background: var(--lybry-surface-raised, #EAE6DE); }
+.page .heroExperience { background: color-mix(in srgb, var(--lybry-surface, #fff) 72%, transparent); border-color: var(--lybry-border, #DEDAD1); }
+.page .secondaryButton { border-color: var(--lybry-border-strong, #C9C4BA); }
+.page .creatorSection { background: var(--lybry-surface-raised, #EAE6DE); }
+.page .communityCard { background: var(--lybry-surface, #fff); border-color: var(--lybry-border, #DEDAD1); }
+.page .footer { background: var(--lybry-bg, #171A1F); color: var(--lybry-text, #F3F0E9); }
+.page :focus-visible { outline: 2px solid var(--lybry-accent, #B94738); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
