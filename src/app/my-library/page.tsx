@@ -4,7 +4,6 @@ import AppNav from "@/components/AppNav";
 import LibraryTabs, { type LibBook } from "@/components/LibraryTabs";
 import ProductMini, { type ProductCard } from "@/components/ProductMini";
 
-import Glyph from "@/components/Glyph";
 type BookRow = { id: number; title: string; author: string | null; price: number | null; type: string | null; cover_url?: string | null; category?: string | null };
 
 async function booksByIds(
@@ -93,7 +92,7 @@ export default async function MyLibrary({
           <a href="/worlds" className="btn btn-outline">Explore the LYBRY Universe</a>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: ".75rem", marginBottom: "2rem" }}>
+        <div className="library-world-stats" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: ".75rem", marginBottom: "2rem" }}>
           {[
             { label: "In progress", value: reading.length },
             { label: "Completed", value: completed.length },
