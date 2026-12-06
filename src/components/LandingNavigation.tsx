@@ -67,7 +67,7 @@ function MenuLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function LandingNavigation() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const mobilePanelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -75,8 +75,9 @@ export default function LandingNavigation() {
       if (event.key === "Escape") setMenuOpen(false);
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !mobilePanelRef.current?.contains(event.target)) {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
         setMenuOpen(false);
+        navRef.current?.querySelectorAll("details[open]").forEach((item) => item.removeAttribute("open"));
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -90,7 +91,7 @@ export default function LandingNavigation() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className={styles.nav} aria-label="Main navigation">
+    <nav ref={navRef} className={styles.nav} aria-label="Main navigation">
       <div className={styles.inner}>
         <a href="/" aria-label="LYBRY home" className={styles.brand} onClick={closeMenu}>
           <BrandMark size={34} />
@@ -123,7 +124,7 @@ export default function LandingNavigation() {
 
       <div
         id="lybry-mobile-navigation"
-        ref={mobilePanelRef}
+        
         className={styles.mobilePanel}
         hidden={!menuOpen}
       >
