@@ -7,7 +7,7 @@ import { greet } from "@/lib/greeting";
 import { play } from "@/lib/sound";
 
 // The welcome after signing in or up: a sheet of frosted glass over the app,
-// with the reader's koala and the day's greeting. The real page loads
+// with LYBRY's custom mark and the day's greeting. The real page loads
 // underneath, blurred; when it's ready the glass lifts (blur clears, the card
 // floats up and fades) so you land on Home in one continuous motion.
 //
@@ -107,7 +107,7 @@ export default function AppSplash() {
   const g = who?.name ? greet(who.name, { dob: who.dob }) : null;
 
   return (
-    <div className="app-splash" role="status" aria-label="Signing you in" aria-hidden={active ? undefined : true}>
+    <div className="app-splash" role="status" aria-label="Opening LYBRY" aria-hidden={active ? undefined : true}>
       <span className="as-orb as-orb-a" aria-hidden="true" />
       <span className="as-orb as-orb-b" aria-hidden="true" />
       <span className="as-orb as-orb-c" aria-hidden="true" />
