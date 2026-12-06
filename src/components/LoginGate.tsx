@@ -11,7 +11,7 @@ import DiscordButton from "@/components/DiscordButton";
 
 import Glyph from "@/components/Glyph";
 import SignupFlow, { type SignupStep } from "@/components/SignupFlow";
-import LoginKoala from "@/components/LoginKoala";
+import StoryPortalMark from "@/components/StoryPortalMark";
 import { play } from "@/lib/sound";
 type Tab = "login" | "signup";
 type View = "LOGIN" | "REGISTER" | "FORGOT" | "QR" | "MFA";
@@ -467,7 +467,7 @@ export default function LoginGate({
             type="button"
             onClick={() => (view === "FORGOT" || view === "QR" ? switchView("LOGIN") : window.location.assign("/"))}
             style={{ position: "absolute", top: "1.1rem", left: "1.1rem", display: "inline-flex", alignItems: "center", gap: "0.3rem", color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.82rem", background: "transparent", border: "none", cursor: "pointer" }}
-            aria-label={view === "FORGOT" || view === "QR" ? "Back to sign in" : "Back to the Lybry home page"}
+            aria-label={view === "FORGOT" || view === "QR" ? "Back to sign in" : "Back to the LYBRY home page"}
           >
             <ArrowLeft size={15} /> {view === "FORGOT" || view === "QR" ? "Back" : "Home"}
           </button>
@@ -475,7 +475,7 @@ export default function LoginGate({
 
         {view === "LOGIN" || view === "MFA" || view === "FORGOT" ? (
           <div style={{ display: "grid", placeItems: "center", marginTop: "0.2rem" }}>
-            <LoginKoala
+            <StoryPortalMark
               look={focusField === "id" ? Math.min(1, identifier.length / 18) * 2 - 1 : 0}
               cover={focusField === "pw" && !showPw}
               peek={focusField === "pw" && showPw}
