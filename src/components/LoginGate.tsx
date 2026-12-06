@@ -11,7 +11,7 @@ import DiscordButton from "@/components/DiscordButton";
 
 import Glyph from "@/components/Glyph";
 import SignupFlow, { type SignupStep } from "@/components/SignupFlow";
-import LoginKoala from "@/components/LoginKoala";
+import StoryPortalMark from "@/components/StoryPortalMark";
 import { play } from "@/lib/sound";
 type Tab = "login" | "signup";
 type View = "LOGIN" | "REGISTER" | "FORGOT" | "QR" | "MFA";
@@ -467,7 +467,7 @@ export default function LoginGate({
             type="button"
             onClick={() => (view === "FORGOT" || view === "QR" ? switchView("LOGIN") : window.location.assign("/"))}
             style={{ position: "absolute", top: "1.1rem", left: "1.1rem", display: "inline-flex", alignItems: "center", gap: "0.3rem", color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.82rem", background: "transparent", border: "none", cursor: "pointer" }}
-            aria-label={view === "FORGOT" || view === "QR" ? "Back to sign in" : "Back to the Lybry home page"}
+            aria-label={view === "FORGOT" || view === "QR" ? "Back to sign in" : "Back to the LYBRY home page"}
           >
             <ArrowLeft size={15} /> {view === "FORGOT" || view === "QR" ? "Back" : "Home"}
           </button>
@@ -475,7 +475,7 @@ export default function LoginGate({
 
         {view === "LOGIN" || view === "MFA" || view === "FORGOT" ? (
           <div style={{ display: "grid", placeItems: "center", marginTop: "0.2rem" }}>
-            <LoginKoala
+            <StoryPortalMark
               look={focusField === "id" ? Math.min(1, identifier.length / 18) * 2 - 1 : 0}
               cover={focusField === "pw" && !showPw}
               peek={focusField === "pw" && showPw}
@@ -485,7 +485,7 @@ export default function LoginGate({
         ) : null}
         <motion.div layout="position" style={{ textAlign: "center", marginBottom: "1.2rem", marginTop: "0.4rem" }}>
           <span className="logo" style={{ fontSize: "2rem" }}>
-            Lybry<span>.</span>
+            LYBRY<span>.</span>
           </span>
           <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontWeight: 600, fontSize: "0.92rem", marginTop: "0.25rem" }}>
             {view === "LOGIN" ? "Welcome back. Your shelf is waiting." : view === "MFA" ? "One more step to keep your account safe." : "Stories worth lingering in"}
@@ -528,7 +528,7 @@ export default function LoginGate({
                 <form onSubmit={submitMfa} style={{ textAlign: "center" }}>
                   <h2 style={{ margin: "0 0 0.3rem", fontSize: "1.3rem" }}>Two-step sign-in</h2>
                   <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.9rem", margin: "0 auto 1rem", maxWidth: 320, lineHeight: 1.5 }}>
-                    Open your authenticator app (Google Authenticator, Authy, 1Password…) and enter the 6-digit code for Lybry.
+                    Open your authenticator app (Google Authenticator, Authy, 1Password…) and enter the 6-digit code for LYBRY.
                   </p>
                   <CodeBoxes value={mfaCode} onChange={(v) => { setMfaCode(v); if (loginBad) setLoginBad(0); }} bad={loginBad > 0} />
                   <button className="btn btn-gold" type="submit" disabled={busy} style={{ width: "100%", justifyContent: "center", marginTop: "1.1rem" }}>
@@ -567,7 +567,7 @@ export default function LoginGate({
                   </div>
                   <p style={{ color: "var(--ivory)", fontFamily: "var(--sans)", fontWeight: 600, fontSize: "0.95rem", margin: "0 0 0.3rem" }}>Sign in from your phone</p>
                   <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.85rem", margin: "0 auto", maxWidth: 300, lineHeight: 1.55 }}>
-                    Point-and-scan device sign-in is rolling out with the Lybry mobile app. For now, continue with email or a provider below.
+                    Point-and-scan device sign-in is rolling out with the LYBRY mobile app. For now, continue with email or a provider below.
                   </p>
                   <button type="button" onClick={() => switchView("LOGIN")} style={{ display: "block", margin: "1.1rem auto 0", background: "transparent", border: "none", color: "var(--gold)", fontFamily: "var(--sans)", fontSize: "0.85rem", fontWeight: 600, cursor: "pointer" }}>
                     ← Back to sign in

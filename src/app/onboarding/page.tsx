@@ -1,133 +1,123 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Mascot from "@/components/Mascot";
 import styles from "./onboarding.module.css";
-import Glyph from "@/components/Glyph";
 import { saveGuestPrefs } from "@/lib/guest";
 
-// Three questions, then straight to books. Everything else we used to ask
-// (age, country, budget, how you heard about us…) is either not used or can be
-// asked later inside the app, one question at a time. Answers are kept on this
-// device and copied to the account if the reader signs up later.
+type Option = { v: string; label: string; detail?: string };
+type Question = {
+  key: "genre" | "format" | "goal";
+  eyebrow: string;
+  title: string;
+  description: string;
+  multi?: boolean;
+  options: Option[];
+};
 
-type Option = { v: string; label: string; sub?: string; icon?: string };
-type Question = { key: "genre" | "format" | "goal"; line: string; q: string; multi?: boolean; options: Option[] };
-
-// Genre values match books.category exactly, so they can drive /catalog?genre=…
 const QUESTIONS: Question[] = [
   {
     key: "genre",
-    line: "First things first…",
-    q: "What do you love to read?",
+    eyebrow: "YOUR KIND OF STORY",
+    title: "What worlds do you want to get lost in?",
+    description: "Choose a few. We’ll use them to shape the stories you discover.",
     multi: true,
     options: [
-      { v: "Romance", label: "Romance", icon: "💌" },
-      { v: "Fantasy", label: "Fantasy", icon: "🐉" },
-      { v: "Thriller", label: "Thriller", icon: "🔪" },
-      { v: "Mystery", label: "Mystery", icon: "🔍" },
-      { v: "Sci-Fi", label: "Sci-Fi", icon: "🚀" },
-      { v: "Contemporary", label: "Real life", icon: "☕" },
-      { v: "Horror", label: "Horror", icon: "👻" },
-      { v: "Adventure", label: "Adventure", icon: "🎒" },
+      { v: "Romance", label: "Romance", detail: "Love, longing & connection" },
+      { v: "Fantasy", label: "Fantasy", detail: "Magic, myth & other worlds" },
+      { v: "Thriller", label: "Thriller", detail: "Tension, twists & danger" },
+      { v: "Mystery", label: "Mystery", detail: "Secrets waiting to be solved" },
+      { v: "Sci-Fi", label: "Science fiction", detail: "Tomorrow and beyond" },
+      { v: "Contemporary", label: "Contemporary", detail: "Life, honestly told" },
+      { v: "Horror", label: "Horror", detail: "The deliciously unsettling" },
+      { v: "Adventure", label: "Adventure", detail: "Journeys worth taking" },
     ],
   },
   {
     key: "format",
-    line: "Good taste.",
-    q: "How do you like your stories?",
+    eyebrow: "HOW YOU LIKE TO READ",
+    title: "How should your stories unfold?",
+    description: "There’s more than one way to experience a good story.",
     options: [
-      { v: "novels", label: "Chapter by chapter", sub: "Novels and serials" },
-      { v: "interactive", label: "I choose what happens", sub: "Interactive stories" },
-      { v: "comics", label: "With pictures", sub: "Comics" },
-      { v: "variety", label: "A bit of everything" },
+      { v: "novels", label: "One chapter at a time", detail: "Novels, books and serial stories" },
+      { v: "interactive", label: "Let me choose what happens", detail: "Interactive stories with branching paths" },
+      { v: "comics", label: "Show me the story", detail: "Comics and visual storytelling" },
+      { v: "variety", label: "A little bit of everything", detail: "I like to keep my options open" },
     ],
   },
   {
     key: "goal",
-    line: "Last one.",
-    q: "How long do you want to read each day?",
+    eyebrow: "A RHYTHM OF YOUR OWN",
+    title: "How much time feels right each day?",
+    description: "A small reading habit can take you a long way. You can change this later.",
     options: [
-      { v: "casual", label: "5 minutes", sub: "A page on the bus" },
-      { v: "regular", label: "15 minutes", sub: "A chapter a day" },
-      { v: "bookworm", label: "30 minutes", sub: "Lost in a book" },
+      { v: "casual", label: "5 minutes", detail: "A little escape in the day" },
+      { v: "regular", label: "15 minutes", detail: "Time for a chapter or two" },
+      { v: "bookworm", label: "30 minutes", detail: "I’m here to stay a while" },
     ],
   },
 ];
 
-const CHEERS = ["Nice.", "Noted.", "Good one.", "Got it."];
+function firstShelf(answers: Record<string, string>): string {
+  if (answers.format === "interactive") return "/catalog?type=Interactive";
+  if (answers.format === "comics") return "/comics";
+  const genre = (answers.genre || "").split(",").filter(Boolean)[0];
+  return genre ? `/catalog?genre=${encodeURIComponent(genre)}` : "/discover";
+}
 
-type KoalaMood = "idle" | "think" | "cheer";
-function Koala({ mood = "idle" }: { mood?: KoalaMood }) {
+function StoryPortal() {
   return (
-    <div style={{ width: 120, margin: "0 auto 1.2rem" }}>
-      <Mascot mood={mood} size={120} follow interactive prop={mood === "idle" ? "book" : undefined} />
+    <div className={styles.artwork} aria-hidden="true">
+      <div className={styles.artGlow} />
+      <div className={styles.portal}>
+        <div className={styles.portalInner}>
+          <span className={styles.portalWord}>LYBRY</span>
+          <span className={styles.portalRule} />
+          <span className={styles.portalCaption}>A world beyond the page</span>
+        </div>
+      </div>
+      <span className={styles.orbitOne} />
+      <span className={styles.orbitTwo} />
+      <span className={styles.storyTile + " " + styles.tileOne}><i>01</i><b>The worlds we imagine</b><small>FANTASY · WONDER</small></span>
+      <span className={styles.storyTile + " " + styles.tileTwo}><i>02</i><b>Closer than fiction</b><small>LOVE · LIFE</small></span>
+      <span className={styles.storyTile + " " + styles.tileThree}><i>03</i><b>Choose your way</b><small>INTERACTIVE</small></span>
     </div>
   );
 }
 
-function firstShelf(answers: Record<string, string>): string {
-  const format = answers.format;
-  if (format === "interactive") return "/catalog?type=Interactive";
-  if (format === "comics") return "/comics";
-  const g = (answers.genre || "").split(",").filter(Boolean)[0];
-  return g ? `/catalog?genre=${encodeURIComponent(g)}` : "/discover";
-}
-
 export default function OnboardingPage() {
-  const [idx, setIdx] = useState(-1); // -1 intro · 0..n-1 questions · n done
+  const [step, setStep] = useState(-1);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [cheer, setCheer] = useState("");
+  const [genres, setGenres] = useState<string[]>([]);
   const [picked, setPicked] = useState<string | null>(null);
-  const [genreSel, setGenreSel] = useState<string[]>([]);
-  const [cheering, setCheering] = useState(false);
-  const cheerTimer = useRef<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const question = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
+  const progress = step < 0 ? 0 : step >= QUESTIONS.length ? 100 : Math.round(((step + 1) / QUESTIONS.length) * 100);
 
-  function celebrate() {
-    setCheering(true);
-    if (cheerTimer.current) window.clearTimeout(cheerTimer.current);
-    cheerTimer.current = window.setTimeout(() => setCheering(false), 900);
-  }
-  useEffect(() => () => { if (cheerTimer.current) window.clearTimeout(cheerTimer.current); }, []);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  const total = QUESTIONS.length;
-  const answered = Object.keys(answers).length;
-  // Starts at 20%: opening Lybry and saying yes already counts as the first step.
-  const pct = 20 + Math.round((answered / total) * 80);
-  const q = idx >= 0 && idx < total ? QUESTIONS[idx] : null;
-  const koalaMood: KoalaMood = cheering ? "cheer" : q && !picked && genreSel.length === 0 ? "think" : "idle";
-
-  function advance(next: Record<string, string>) {
+  function saveAndFinish(next: Record<string, string>) {
+    saveGuestPrefs(next);
     setAnswers(next);
-    if (idx + 1 >= total) {
-      saveGuestPrefs(next);
-      setIdx(total);
-    } else {
-      setIdx(idx + 1);
-    }
+    setStep(QUESTIONS.length);
   }
 
-  function pick(key: string, value: string) {
-    setPicked(value);
-    celebrate();
-    setCheer(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  function choose(key: string, value: string) {
     const next = { ...answers, [key]: value };
-    window.setTimeout(() => {
+    setPicked(value);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
       setPicked(null);
-      setCheer("");
-      advance(next);
-    }, 480);
+      if (step === QUESTIONS.length - 1) saveAndFinish(next);
+      else { setAnswers(next); setStep((current) => current + 1); }
+    }, 180);
   }
 
-  function toggleGenre(v: string) {
-    if (!genreSel.includes(v)) celebrate();
-    setGenreSel((s) => (s.includes(v) ? s.filter((x) => x !== v) : [...s, v]));
-  }
-  function continueMulti() {
-    if (!q || genreSel.length === 0) return;
-    const next = { ...answers, [q.key]: genreSel.join(",") };
-    setGenreSel([]);
-    advance(next);
+  function continueGenres() {
+    if (!genres.length) return;
+    const next = { ...answers, genre: genres.join(",") };
+    setAnswers(next);
+    setGenres([]);
+    setStep(1);
   }
 
   function skip() {
@@ -136,117 +126,92 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className={styles.root}>
-      <div className={styles.bg} />
-      <div className={styles.header}>
-        <div className={styles.progress} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Setup progress" style={{ position: "relative" }}>
-          <div className={styles.progressFill} style={{ width: `${pct}%` }} />
-          {[20, 47, 73, 100].map((at, i) => (
-            <span key={at} aria-hidden="true" className={pct >= at ? "su-stamp" : undefined}
-              style={{ position: "absolute", top: "50%", left: `${at}%`, transform: "translate(-50%, -50%)", width: 18, height: 18, borderRadius: "50%", display: "grid", placeItems: "center",
-                background: pct >= at ? "var(--gold)" : "var(--surface)", border: `3px solid ${pct >= at ? "var(--gold)" : "var(--line)"}`, color: "#fff" }}>
-              {i === 3 ? (
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></svg>
-              ) : pct >= at ? (
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-              ) : null}
-            </span>
-          ))}
-        </div>
-        <span className={styles.pctLabel}>{idx >= 0 && idx < total ? `${idx + 1} of ${total}` : idx >= total ? "Done" : ""}</span>
-      </div>
-
-      <div className={styles.stage}>
-        {idx === -1 && (
-          <div className={styles.screen} key="intro">
-            <Koala mood={koalaMood} />
-            <h1 className={styles.introTitle}>
-              Three quick questions,
-              <br />
-              then <span>your shelf</span>.
-            </h1>
-            <p className={styles.tag}>No account needed. You can start reading straight after.</p>
-            <button className={styles.btn} onClick={() => setIdx(0)}>
-              Let’s go
-            </button>
-            <br />
-            <button className={styles.skip} onClick={skip}>
-              Skip, just let me browse
-            </button>
-          </div>
-        )}
-
-        {q && q.multi && (
-          <div className={styles.screen} key={q.key}>
-            <Koala mood={koalaMood} />
-            <div className={styles.mascotLine}>{q.line}</div>
-            <h1 className={styles.q}>{q.q}</h1>
-            <p className={styles.tag} style={{ marginTop: "-0.4rem" }}>Pick as many as you like.</p>
-            <div className={styles.genreGrid}>
-              {q.options.map((o) => (
-                <button
-                  key={o.v}
-                  type="button"
-                  aria-pressed={genreSel.includes(o.v)}
-                  className={`${styles.genreCard} ${genreSel.includes(o.v) ? styles.selected : ""}`}
-                  onClick={() => toggleGenre(o.v)}
-                >
-                  <span className={styles.genreIcon}><Glyph e={o.icon} /></span>
-                  <span>{o.label}</span>
-                </button>
-              ))}
+    <main className={styles.root}>
+      <div className={styles.texture} aria-hidden="true" />
+      <header className={styles.header}>
+        <a className={styles.wordmark} href="/" aria-label="LYBRY home">LYBRY<span>.</span></a>
+        <div className={styles.headerRight}>
+          {step >= 0 && step < QUESTIONS.length ? (
+            <div className={styles.progressWrap} aria-label={`Step ${step + 1} of ${QUESTIONS.length}`}>
+              <span className={styles.progressText}>YOUR DISCOVERY</span>
+              <div className={styles.progressTrack}><span style={{ width: `${progress}%` }} /></div>
+              <span className={styles.progressCount}>{step + 1}<i> / 3</i></span>
             </div>
-          </div>
-        )}
-
-        {q && !q.multi && (
-          <div className={styles.screen} key={q.key}>
-            <Koala mood={koalaMood} />
-            <div className={styles.mascotLine}>{cheer || q.line}</div>
-            <h1 className={styles.q}>{q.q}</h1>
-            <div className={styles.options}>
-              {q.options.map((o) => (
-                <button
-                  key={o.v}
-                  type="button"
-                  className={`${styles.opt} ${picked === o.v ? styles.picked : ""}`}
-                  onClick={() => pick(q.key, o.v)}
-                >
-                  <span>{o.label}</span>
-                  {o.sub ? <span className={styles.sub}>{o.sub}</span> : null}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {idx >= total && (
-          <div className={styles.screen} key="done">
-            <Koala mood="cheer" />
-            <h1 className={styles.doneTitle}>
-              Your shelf is <span>ready</span>.
-            </h1>
-            <p className={styles.tag}>
-              Start reading now. Make a free account any time to keep your place, your streak and these picks on every device.
-            </p>
-            <a className={styles.btn} href={firstShelf(answers)} style={{ textDecoration: "none" }}>
-              Start reading
-            </a>
-            <br />
-            <a className={styles.skip} href="/login?auth=signup&next=%2Fhome" style={{ textDecoration: "none", display: "inline-block" }}>
-              Save my picks with a free account
-            </a>
-          </div>
-        )}
-      </div>
-
-      {q && q.multi && (
-        <div className={styles.continueBar}>
-          <button className={styles.continueBtn} type="button" disabled={genreSel.length === 0} onClick={continueMulti}>
-            {genreSel.length === 0 ? "Pick at least one" : "Continue"}
-          </button>
+          ) : null}
+          <button className={styles.skipTop} type="button" onClick={skip}>Skip for now</button>
         </div>
-      )}
-    </div>
+      </header>
+
+      <div className={styles.layout}>
+        <aside className={styles.visualPanel}>
+          <StoryPortal />
+          <div className={styles.visualCopy}>
+            <p className={styles.kicker}>STORIES BEGIN HERE</p>
+            <p className={styles.manifesto}>Stories begin here.<br /><em>Worlds unfold.</em></p>
+            <p className={styles.visualNote}>A home for readers, writers and the worlds they create.</p>
+          </div>
+        </aside>
+
+        <section className={styles.contentPanel} aria-live="polite">
+          {step === -1 ? (
+            <div className={styles.intro}>
+              <p className={styles.eyebrow}>WELCOME TO LYBRY</p>
+              <h1>Find the stories<br />that <em>stay with you.</em></h1>
+              <p className={styles.lead}>Tell us a little about what you love. We’ll make your first visit feel more like your own.</p>
+              <div className={styles.introMeta}><span>3 quick choices</span><span className={styles.metaDot} /><span>No account needed</span></div>
+              <button className={styles.primaryButton} type="button" onClick={() => setStep(0)}>Personalise my discovery <span aria-hidden="true">↗</span></button>
+              <button className={styles.textButton} type="button" onClick={skip}>I’d rather explore first</button>
+            </div>
+          ) : null}
+
+          {question ? (
+            <div className={styles.question} key={question.key}>
+              <p className={styles.eyebrow}>{question.eyebrow}</p>
+              <h1>{question.title}</h1>
+              <p className={styles.lead}>{question.description}</p>
+              <div className={question.multi ? styles.genreGrid : styles.optionList}>
+                {question.options.map((option, index) => {
+                  const selected = question.multi ? genres.includes(option.v) : picked === option.v;
+                  return (
+                    <button
+                      className={`${question.multi ? styles.genreOption : styles.formatOption} ${selected ? styles.selected : ""}`}
+                      key={option.v}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => question.multi
+                        ? setGenres((current) => current.includes(option.v) ? current.filter((v) => v !== option.v) : [...current, option.v])
+                        : choose(question.key, option.v)}
+                    >
+                      <span className={styles.optionIndex}>{String(index + 1).padStart(2, "0")}</span>
+                      <span className={styles.optionText}><strong>{option.label}</strong>{option.detail ? <small>{option.detail}</small> : null}</span>
+                      <span className={styles.optionCheck} aria-hidden="true">{selected ? "✓" : ""}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {question.multi ? (
+                <div className={styles.questionFooter}>
+                  <span>{genres.length ? `${genres.length} selected` : "Choose at least one"}</span>
+                  <button className={styles.primaryButton} type="button" disabled={!genres.length} onClick={continueGenres}>Continue <span aria-hidden="true">↗</span></button>
+                </div>
+              ) : <p className={styles.autoNote}>Choose one to continue</p>}
+              {step > 0 ? <button className={styles.backButton} type="button" onClick={() => setStep((current) => current - 1)}>← Back</button> : null}
+            </div>
+          ) : null}
+
+          {step >= QUESTIONS.length ? (
+            <div className={styles.complete}>
+              <div className={styles.completeMark} aria-hidden="true"><span>✦</span></div>
+              <p className={styles.eyebrow}>YOUR NEXT CHAPTER</p>
+              <h1>Your kind of stories<br /><em>are waiting.</em></h1>
+              <p className={styles.lead}>Your discovery is ready. Start reading as a guest, or create a free account when you want to save your place across devices.</p>
+              <a className={styles.primaryButton} href={firstShelf(answers)}>Explore my stories <span aria-hidden="true">↗</span></a>
+              <a className={styles.textButton} href="/login?auth=signup&next=%2Fhome">Create a free account</a>
+            </div>
+          ) : null}
+        </section>
+      </div>
+      <footer className={styles.footer}><span>LYBRY</span><span>Read freely. Imagine further.</span><span>© {new Date().getFullYear()} LYBRY</span></footer>
+    </main>
   );
 }
