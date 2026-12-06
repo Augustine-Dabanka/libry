@@ -91,7 +91,6 @@ export default function OnboardingPage() {
   const [picked, setPicked] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const question = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
-  const completed = Object.keys(answers).length;
   const progress = step < 0 ? 0 : step >= QUESTIONS.length ? 100 : Math.round(((step + 1) / QUESTIONS.length) * 100);
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
