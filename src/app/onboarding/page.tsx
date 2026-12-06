@@ -164,6 +164,7 @@ export default function OnboardingPage() {
   const prefs = useMemo(() => Object.fromEntries(Object.entries(selections).map(([key, values]) => [key, values.join(",")])), [selections]);
 
   function choose(value: string) {
+    if (!question) return;
     if (question.multi) {
       setSelections((current) => {
         const existing = current[question.key] || [];
@@ -175,7 +176,7 @@ export default function OnboardingPage() {
   }
 
   function nextPreference() {
-    if (!selected.length) return;
+    if (!question || !selected.length) return;
     if (questionIndex < QUESTIONS.length - 1) setQuestionIndex((n) => n + 1);
     else setStage("assessment-choice");
   }
@@ -183,14 +184,6 @@ export default function OnboardingPage() {
   function backPreference() {
     if (questionIndex > 0) setQuestionIndex((n) => n - 1);
     else setStage("intro");
-  }
-
-  function finishWithoutAssessment() {
-    const next = { ...prefs, assessment_intensity: "skipped", reading_level: "Not assessed" };
-    saveGuestPrefs(next);
-    setSavedPrefs(next);
-    setAssessmentResult("Not assessed");
-    setStage("result");
   }
 
   function startAssessment() {
