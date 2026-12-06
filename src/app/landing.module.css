@@ -476,3 +476,42 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final section-level token pass for the Agassi-inspired homepage architecture. */
+.aboutSplit { background: var(--lybry-bg, #F3F0E9); }
+.aboutVisual { background: var(--lybry-surface-raised, #EAE6DE); }
+.aboutVisualFallback { color: var(--lybry-text, #20242A); }
+.pathwaysSection { background: var(--lybry-surface-raised, #EAE6DE); }
+.pathwaysHeading > p { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard {
+  color: var(--lybry-text, #20242A);
+  background: var(--lybry-surface, #FFFFFF);
+  border-color: var(--lybry-border, #DEDAD1);
+}
+.pathwayLabel { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard p { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard:hover { box-shadow: var(--lybry-shadow, 0 18px 38px rgba(47,37,28,.1)); }
+.editorialSplit {
+  background: color-mix(in srgb, var(--lybry-text, #20242A) 96%, #000);
+  color: var(--lybry-bg, #F3F0E9);
+}
+.editorialLabel, .editorialQuote .kicker, .editorialBody a { color: var(--lybry-accent, #B94738); }
+.editorialLabel span:last-child, .editorialBody p { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 72%, transparent); }
+.editorialBody { border-color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 20%, transparent); }
+.featuresSection { background: var(--lybry-bg, #F3F0E9); color: var(--lybry-text, #20242A); }
+.featureCard { border-color: var(--lybry-border, #DEDAD1); }
+.featureCard small { color: var(--lybry-text-muted, #62666B); }
+.featureCard p { color: var(--lybry-text-muted, #62666B); }
+.featureCard:hover { background: color-mix(in srgb, var(--lybry-accent, #B94738) 5%, var(--lybry-surface, #fff)); }
+.footer {
+  background: color-mix(in srgb, var(--lybry-text, #20242A) 96%, #000);
+  color: var(--lybry-bg, #F3F0E9);
+}
+.footerColumns { border-color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 18%, transparent); }
+.footerColumns strong, .footerCta { color: var(--lybry-accent, #B94738); }
+.footerColumns a, .footerTop > p { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 76%, transparent); }
+.footerBottom { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 58%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .pathwayCard, .featureCard, .openReadingInner > a span { transition: none !important; }
+}
