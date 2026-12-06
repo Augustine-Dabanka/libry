@@ -297,3 +297,24 @@
 @media(prefers-reduced-motion:reduce) {
   :global(.lybry-hero__primary),:global(.lybry-hero__text-link) svg { transition:none; }
 }
+
+
+/* Open-reading message: make the public entry point explicit without gating stories. */
+.openReading { padding: 0 clamp(20px, 4vw, 42px); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.openReadingInner { width: min(100%, 1236px); min-height: 104px; margin: 0 auto; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 22px; }
+.openReadingMark { color: var(--accent); font-family: var(--serif); font-size: 24px; }
+.openReadingInner p { display: grid; gap: 5px; margin: 0; }
+.openReadingInner strong { color: var(--ink); font-family: var(--serif); font-size: 19px; font-weight: 500; }
+.openReadingInner p span { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.openReadingInner > a { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.openReadingInner > a span { transition: transform .18s ease; }
+.openReadingInner > a:hover span { transform: translate(3px, -3px); }
+:global(html[data-theme="dark"]) .openReading { background: #20242b; }
+@media (max-width: 680px) {
+  .openReading { padding: 0 20px; }
+  .openReadingInner { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 19px 0; }
+  .openReadingMark { align-self: start; padding-top: 2px; font-size: 19px; }
+  .openReadingInner strong { font-size: 17px; }
+  .openReadingInner p span { font-size: 10px; }
+  .openReadingInner > a { grid-column: 2; justify-self: start; margin-top: 3px; }
+}
