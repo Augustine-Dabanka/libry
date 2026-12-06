@@ -130,3 +130,11 @@
 @media (prefers-reduced-motion: reduce) {
   .searchShell, .searchButton, .chip { transition: none; }
 }
+
+:global(.catalog-sort) {
+  min-height: 38px; padding: .45rem 2rem .45rem .8rem;
+  border: 1px solid var(--catalog-line); border-radius: 10px;
+  background: var(--catalog-surface); color: var(--catalog-text);
+  font: 600 .78rem var(--font-interface); cursor: pointer;
+}
+:global(.catalog-sort:focus-visible) { outline: 2px solid var(--lybry-accent); outline-offset: 3px; }
