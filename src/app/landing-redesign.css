@@ -153,3 +153,38 @@ html[data-theme="dark"] .lybry-hero__secondary {
   color: var(--lybry-text, #F3F0E9) !important;
   border-color: var(--lybry-border-strong, rgba(243,240,233,.38));
 }
+
+
+/* Shared search treatment inspired by the LYBRY reader home. */
+.lybry-hero__search {
+  width: min(100%, 560px); min-height: 58px; margin: 0 0 22px;
+  padding: 5px 6px 5px 18px; display: flex; align-items: center; gap: 12px;
+  color: var(--hero-muted); border: 1px solid rgba(94,83,70,.24);
+  border-radius: 999px; background: rgba(255,255,255,.52);
+  box-shadow: 0 8px 26px rgba(44,35,27,.07);
+}
+.lybry-hero__search:focus-within { border-color: var(--hero-accent); box-shadow: 0 0 0 3px rgba(185,71,56,.12); }
+.lybry-hero__search input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0; color: var(--hero-ink);
+  border: 0; outline: 0; background: transparent; font: inherit; font-size: 12px;
+}
+.lybry-hero__search input::placeholder { color: var(--hero-muted); opacity: .78; }
+.lybry-hero__search button {
+  flex: none; min-height: 46px; padding: 0 23px; border: 0; border-radius: 999px;
+  color: #fffaf4; background: var(--hero-accent); font: inherit; font-size: 11px;
+  font-weight: 800; cursor: pointer; transition: filter .18s ease, transform .18s ease;
+}
+.lybry-hero__search button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+html[data-theme="dark"] .lybry-hero__search { color: #d8d2ca; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.055); box-shadow: 0 8px 26px rgba(0,0,0,.16); }
+html[data-theme="dark"] .lybry-hero__search input { color: #F3F0E9; }
+@media(max-width:960px) { .lybry-hero__copy { margin-inline: auto; } .lybry-hero__search { margin-inline: auto; } }
+@media(max-width:600px) {
+  .lybry-hero__copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .lybry-hero__copy h1 { text-wrap: balance; }
+  .lybry-hero__description { max-width: 430px; }
+  .lybry-hero__search { min-height: 56px; padding-left: 14px; gap: 9px; }
+  .lybry-hero__search input { font-size: 11px; }
+  .lybry-hero__search button { min-height: 44px; padding: 0 18px; }
+  .lybry-hero__actions { justify-content: center; }
+}
+@media(prefers-reduced-motion:reduce) { .lybry-hero__search button { transition: none; } }
