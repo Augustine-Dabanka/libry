@@ -2999,3 +2999,7 @@ body {
     overflow-y: auto;
   }
 }
+
+@media (max-width: 620px) {
+  .library-world-stats { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
