@@ -485,7 +485,7 @@ export default function LoginGate({
         ) : null}
         <motion.div layout="position" style={{ textAlign: "center", marginBottom: "1.2rem", marginTop: "0.4rem" }}>
           <span className="logo" style={{ fontSize: "2rem" }}>
-            Lybry<span>.</span>
+            LYBRY<span>.</span>
           </span>
           <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontWeight: 600, fontSize: "0.92rem", marginTop: "0.25rem" }}>
             {view === "LOGIN" ? "Welcome back. Your shelf is waiting." : view === "MFA" ? "One more step to keep your account safe." : "Stories worth lingering in"}
@@ -528,7 +528,7 @@ export default function LoginGate({
                 <form onSubmit={submitMfa} style={{ textAlign: "center" }}>
                   <h2 style={{ margin: "0 0 0.3rem", fontSize: "1.3rem" }}>Two-step sign-in</h2>
                   <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.9rem", margin: "0 auto 1rem", maxWidth: 320, lineHeight: 1.5 }}>
-                    Open your authenticator app (Google Authenticator, Authy, 1Password…) and enter the 6-digit code for Lybry.
+                    Open your authenticator app (Google Authenticator, Authy, 1Password…) and enter the 6-digit code for LYBRY.
                   </p>
                   <CodeBoxes value={mfaCode} onChange={(v) => { setMfaCode(v); if (loginBad) setLoginBad(0); }} bad={loginBad > 0} />
                   <button className="btn btn-gold" type="submit" disabled={busy} style={{ width: "100%", justifyContent: "center", marginTop: "1.1rem" }}>
@@ -567,7 +567,7 @@ export default function LoginGate({
                   </div>
                   <p style={{ color: "var(--ivory)", fontFamily: "var(--sans)", fontWeight: 600, fontSize: "0.95rem", margin: "0 0 0.3rem" }}>Sign in from your phone</p>
                   <p style={{ color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.85rem", margin: "0 auto", maxWidth: 300, lineHeight: 1.55 }}>
-                    Point-and-scan device sign-in is rolling out with the Lybry mobile app. For now, continue with email or a provider below.
+                    Point-and-scan device sign-in is rolling out with the LYBRY mobile app. For now, continue with email or a provider below.
                   </p>
                   <button type="button" onClick={() => switchView("LOGIN")} style={{ display: "block", margin: "1.1rem auto 0", background: "transparent", border: "none", color: "var(--gold)", fontFamily: "var(--sans)", fontSize: "0.85rem", fontWeight: 600, cursor: "pointer" }}>
                     ← Back to sign in
