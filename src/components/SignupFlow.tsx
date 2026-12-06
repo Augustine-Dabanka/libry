@@ -3,9 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { persistOnboardingPrefs } from "@/app/actions/auth";
-import KoalaBuilder from "@/components/KoalaBuilder";
-import { DEFAULT_LOOK } from "@/components/KoalaAvatar";
-import type { KoalaLook } from "@/components/Mascot";
 import TwoStepSetup from "@/components/TwoStepSetup";
 import SignupComplete from "@/components/SignupComplete";
 import { FontStylePicker, LayoutPicker } from "@/components/StylePrefs";
@@ -20,15 +17,14 @@ import { play } from "@/lib/sound";
 // themselves as you type (green = good, red = fix this) and shake if you press
 // Next with a mistake. Date of birth is checked here AND in the database (0046).
 
-export type SignupStep = "details" | "verify" | "security" | "customise" | "done";
+export type SignupStep = "details" | "verify" | "security" | "done";
 const STEPS = [
   { key: "account", label: "New user" },
   { key: "details", label: "Details" },
   { key: "security", label: "Security" },
-  { key: "customise", label: "Customize" },
   { key: "done", label: "Complete" },
 ] as const;
-const ORDER: Record<string, number> = { account: 0, details: 1, verify: 1, security: 2, customise: 3, done: 4 };
+const ORDER: Record<string, number> = { account: 0, details: 1, verify: 1, security: 2, done: 3 };
 const PRONOUNS = ["Prefer not to say", "She/her", "He/him", "They/them", "She/they", "He/they", "Custom"];
 const MIN_AGE = 13;
 
@@ -97,7 +93,6 @@ export default function SignupFlow({
   const [msg, setMsg] = useState<string | null>(null);
   const [userTaken, setUserTaken] = useState<null | boolean>(null);
   const [userEdited, setUserEdited] = useState(false);
-  const [look, setLook] = useState<Required<KoalaLook>>(DEFAULT_LOOK);
   const [stamped, setStamped] = useState<string | null>(null);
   const firstBad = useRef<HTMLElement | null>(null);
 
@@ -228,16 +223,6 @@ export default function SignupFlow({
     setMsg(error ? error.message : "Sent again. Check your inbox and spam folder.");
   }
 
-  async function saveKoala(skip: boolean) {
-    if (!skip) {
-      setBusy(true);
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) await supabase.from("profiles").update({ avatar: look }).eq("id", user.id);
-      setBusy(false);
-    }
-    setStep("done");
-  }
 
   const cur = ORDER[step];
   const pct = Math.round(((cur + (step === "done" ? 1 : 0)) / STEPS.length) * 100) || 20;
@@ -290,7 +275,7 @@ export default function SignupFlow({
         })}
       </ol>
       <p style={{ textAlign: "center", fontFamily: "var(--sans)", fontWeight: 800, fontSize: "0.8rem", color: "var(--muted)", margin: "0 0 0.6rem" }}>
-        {step === "details" ? (filledCount >= 4 ? "Nearly there. Just a couple more." : "You're already 20% done.") : step === "verify" ? "One tap in your inbox to go." : step === "security" ? "Optional, but smart." : step === "customise" ? "Last step. Make it yours." : "All done."}
+        {step === "details" ? (filledCount >= 4 ? "Nearly there. Just a couple more." : "You're already 20% done.") : step === "verify" ? "One tap in your inbox to go." : step === "security" ? "Optional, but smart." : "All done."}
       </p>
 
       {step === "details" ? (
@@ -384,46 +369,23 @@ export default function SignupFlow({
             Two-step sign-in asks for a code from an app on your phone, so a stolen password alone can&apos;t get in.
           </p>
           <div style={{ padding: "1rem", borderRadius: 18, border: "2px solid var(--border)", background: "var(--charcoal)" }}>
-            <TwoStepSetup compact onDone={(on) => { if (on) setTimeout(() => setStep("customise"), 900); }} />
+            <TwoStepSetup compact onDone={(on) => { if (on) setTimeout(() => setStep("done"), 900); }} />
           </div>
           <p style={{ margin: 0, textAlign: "center", color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.82rem", fontWeight: 700 }}>
             Don&apos;t worry about skipping. You can turn this on any time in Settings → Security.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "0.6rem" }}>
-            <button className="btn btn-outline" type="button" onClick={() => setStep("customise")}>Skip</button>
-            <button className="btn btn-gold" type="button" onClick={() => setStep("customise")}>Next step</button>
+            <button className="btn btn-outline" type="button" onClick={() => setStep("done")}>Skip</button>
+            <button className="btn btn-gold" type="button" onClick={() => setStep("done")}>Continue</button>
           </div>
         </div>
-      ) : step === "customise" ? (
-        <div style={{ display: "grid", gap: "1rem" }}>
-          <h2 style={{ margin: 0, textAlign: "center", fontSize: "1.4rem" }}>Make it yours</h2>
-          <p style={{ margin: 0, textAlign: "center", color: "var(--muted)", fontFamily: "var(--sans)", fontWeight: 600 }}>Your bushbaby is your face on Lybry: profile, comments, shelf.</p>
-          <KoalaBuilder value={look} onChange={setLook} />
-          <div>
-            <h3 style={{ margin: "0 0 0.5rem", fontSize: "1rem" }}>Font style</h3>
-            <FontStylePicker />
-          </div>
-          <div>
-            <h3 style={{ margin: "0 0 0.5rem", fontSize: "1rem" }}>UI layout</h3>
-            <LayoutPicker />
-          </div>
-          <p style={{ margin: 0, textAlign: "center", color: "var(--muted)", fontFamily: "var(--sans)", fontSize: "0.82rem", fontWeight: 700 }}>
-            Anything you skip can be changed in Settings.
-          </p>
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "0.6rem" }}>
-            <button className="btn btn-outline" type="button" onClick={() => saveKoala(true)}>Skip</button>
-            <button className="btn btn-gold" type="button" onClick={() => saveKoala(false)} disabled={busy}>{busy ? "Saving…" : "Next step"}</button>
-          </div>
-        </div>
-      ) : (
+      ) : step === "done" ? (
         <SignupComplete
           name={fullName}
-          look={look}
           cta={accountType === "writer" ? "Let's go to my studio" : "Let's go"}
-          onBack={() => setStep("customise")}
           onGo={() => onFinish(accountType === "writer" ? "/creator" : dest)}
         />
-      )}
+      ) : null}}
 
       {step === "details" ? (
         <p style={{ textAlign: "center", fontFamily: "var(--sans)", fontSize: "0.88rem", color: "var(--muted)", margin: "1rem 0 0" }}>
