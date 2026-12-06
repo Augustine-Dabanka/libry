@@ -5,7 +5,7 @@ import InteractiveReader from "@/components/InteractiveReader";
 import ComicReader from "@/components/ComicReader";
 import { firstChapterExcerpt } from "@/lib/chapters";
 import { parseInteractive } from "@/lib/interactive";
-import { parseComic, isComicType, defaultComicMode, firstComicChapter } from "@/lib/comic";
+import { parseComic, isComicType, defaultComicMode } from "@/lib/comic";
 import { allowedRatings, isMatureRating } from "@/lib/content";
 
 import Glyph from "@/components/Glyph";
@@ -100,14 +100,18 @@ export default async function ReaderPage({
   }
 
   // ---- Interactive stories: real, choice-driven branching ----
+  if ((book.type || "").toLowerCase() === "interactive" && content && !canFull) {
+    // Paid interactive stories used to play in full for everyone.
+    return (
+      <Gate>
+        <h1 style={{ marginBottom: "0.6rem" }}>Unlock {book.title}</h1>
+        <p style={{ color: "var(--muted)", marginBottom: "1.4rem" }}>This interactive story is part of the paid catalog.</p>
+        <a href={`/book/${book.id}`} className="btn btn-gold">{user ? "See unlock options" : "Sign in to unlock"}</a>
+      </Gate>
+    );
+  }
   if ((book.type || "").toLowerCase() === "interactive" && content) {
-    // Every format follows the same preview rule: guests see a first-chapter
-    // sample, even when the title itself is free. Paid readers without
-    // ownership receive the same sample before the book-page unlock flow.
-    const preview = firstChapterExcerpt(content);
-    const interactiveContent = showSample ? preview.excerpt : content;
-    const isPreview = showSample && preview.truncated;
-    const story = parseInteractive(interactiveContent);
+    const story = parseInteractive(content);
     if (story.chapters.length >= 1) {
       return (
         <InteractiveReader
@@ -116,7 +120,6 @@ export default async function ReaderPage({
           author={book.author}
           story={story}
           userEmail={user?.email ?? null}
-          sample={isPreview}
         />
       );
     }
@@ -128,12 +131,16 @@ export default async function ReaderPage({
   if (isComicType(book.type) && content) {
     const comic = parseComic(content);
     if (comic.pages.some((p) => p.kind === "image")) {
-      // Apply the same first-chapter preview to guests and readers who have
-      // not unlocked a paid title. Never send the complete comic to a sample
-      // session, including free comics viewed without an account.
-      const previewPages = firstComicChapter(comic.pages);
-      const pages = showSample ? previewPages : comic.pages;
-      const isPreview = showSample && previewPages.length < comic.pages.length;
+      // Preview locked comics with the first few pages.
+      let pages = comic.pages;
+      if (showSample && locked) {
+        let shown = 0;
+        pages = [];
+        for (const p of comic.pages) {
+          pages.push(p);
+          if (p.kind === "image" && ++shown >= 4) break;
+        }
+      }
       return (
         <ComicReader
           bookId={String(book.id)}
@@ -141,8 +148,8 @@ export default async function ReaderPage({
           author={book.author}
           pages={pages}
           userEmail={user?.email ?? null}
-          sample={isPreview}
-          locked={isPreview}
+          sample={showSample && locked}
+          locked={showSample && locked}
           signedIn={!!user}
           price={book.price}
           defaultMode={defaultComicMode((book as { category?: string | null }).category)}

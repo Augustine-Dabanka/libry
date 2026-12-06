@@ -137,9 +137,9 @@ export default function ComicReader({
       <div style={{ color: "var(--gold)", marginBottom: "0.6rem" }}><Icon name="lock" size={34} /></div>
       <h2 style={{ marginBottom: "0.5rem" }}>Keep reading {title}</h2>
       <p style={{ color: "var(--muted)", marginBottom: "1.3rem" }}>
-        You&apos;re reading a free preview. {signedIn && price ? `Unlock the full comic for ${formatPrice(Number(price))}.` : "Create a free account to continue reading and keep your place."}
+        You&apos;re reading a free preview. {price ? `Unlock the full comic for ${formatPrice(Number(price))}.` : "Unlock the full comic to continue."}
       </p>
-      <a href={signedIn ? `/book/${bookId}` : `/login?next=${encodeURIComponent(`/book/${bookId}`)}`} className="btn btn-gold">{signedIn ? "Unlock the full comic →" : "Create an account →"}</a>
+      <a href={`/book/${bookId}`} className="btn btn-gold">{signedIn ? "Unlock the full comic →" : "Sign up to keep reading →"}</a>
     </div>
   ) : null;
 

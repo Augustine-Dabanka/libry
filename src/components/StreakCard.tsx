@@ -58,7 +58,7 @@ export default function StreakCard({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="lybry-streak-card" style={{ background: "var(--stone)", border: "1px solid var(--border)", borderRadius: 18, padding: "1.4rem 1.5rem" }}>
+    <div style={{ background: "var(--stone)", border: "1px solid var(--border)", borderRadius: 18, padding: "1.4rem 1.5rem" }}>
       {!started ? (
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
           <div style={flameStyle}><Glyph e="🔥" /></div>

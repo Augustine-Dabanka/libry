@@ -4,7 +4,8 @@ import AppNav from "@/components/AppNav";
 import LibraryTabs, { type LibBook } from "@/components/LibraryTabs";
 import ProductMini, { type ProductCard } from "@/components/ProductMini";
 
-type BookRow = { id: number; title: string; author: string | null; price: number | null; type: string | null; cover_url?: string | null; category?: string | null };
+import Glyph from "@/components/Glyph";
+type BookRow = { id: number; title: string; author: string | null; price: number | null; type: string | null };
 
 async function booksByIds(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -40,11 +41,9 @@ export default async function MyLibrary({
     pctById.set(r.book_id, Math.max(pctById.get(r.book_id) ?? 0, pct));
   }
   const readingBooks = await booksByIds(supabase, [...pctById.keys()]);
-  const allProgress: LibBook[] = [...readingBooks.values()]
+  const reading: LibBook[] = [...readingBooks.values()]
     .map((b) => ({ ...b, pct: pctById.get(Number(b.id)) ?? 0 }))
-    .sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0));
-  const completed = allProgress.filter((b) => (b.pct ?? 0) >= 100);
-  const reading = allProgress.filter((b) => (b.pct ?? 0) < 100);
+    .sort((a, b) => (a.pct === 100 ? 1 : 0) - (b.pct === 100 ? 1 : 0) || (b.pct ?? 0) - (a.pct ?? 0));
 
   // Wishlist (guarded — table may not be migrated yet).
   let wishlist: LibBook[] = [];
@@ -75,43 +74,25 @@ export default async function MyLibrary({
     }
   }
 
-  const initialTab = tab === "wishlist" || tab === "purchased" || tab === "completed" ? (tab as "wishlist" | "purchased" | "completed") : "reading";
+  const initialTab = tab === "wishlist" || tab === "purchased" ? (tab as "wishlist" | "purchased") : "reading";
 
   return (
     <>
       <AppNav />
-      <section className="section" style={{ maxWidth: 1180, marginInline: "auto" }}>
-        <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2rem" }}>
-          <div>
-            <p style={{ color: "var(--accent)", font: "700 .68rem var(--sans)", letterSpacing: ".16em", textTransform: "uppercase", marginBottom: ".55rem" }}>YOUR PERSONAL STORY WORLD</p>
-            <h1 style={{ font: "500 clamp(2.4rem,5vw,4rem)/1 var(--serif)", letterSpacing: "-.04em", margin: 0, color: "var(--ivory)" }}>My Library<span style={{ color: "var(--accent)" }}>.</span></h1>
-            <p style={{ color: "var(--muted)", maxWidth: 560, margin: ".8rem 0 0", lineHeight: 1.65 }}>
-              Your reading life, collected in one place — stories in progress, finished journeys, saved discoveries and everything you own.
-            </p>
-          </div>
-          <a href="/worlds" className="btn btn-outline">Explore the LYBRY Universe</a>
+      <section className="section">
+        <div className="section-header">
+          <h2>My Library</h2>
         </div>
+        <p style={{ color: "var(--muted)", marginTop: "-1.5rem", marginBottom: "2rem" }}>
+          Everything you&apos;re reading, saving, and own — in one place.
+        </p>
 
-        <div className="library-world-stats" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: ".75rem", marginBottom: "2rem" }}>
-          {[
-            { label: "In progress", value: reading.length },
-            { label: "Completed", value: completed.length },
-            { label: "Saved", value: wishlist.length },
-            { label: "Owned", value: purchased.length },
-          ].map((stat) => (
-            <div key={stat.label} style={{ border: "1px solid var(--border)", borderRadius: 14, background: "var(--stone)", padding: "1rem 1.1rem" }}>
-              <div style={{ color: "var(--muted)", font: "600 .72rem var(--sans)" }}>{stat.label}</div>
-              <div style={{ color: "var(--ivory)", font: "500 1.8rem var(--serif)", fontVariantNumeric: "tabular-nums", marginTop: ".15rem" }}>{stat.value}</div>
-            </div>
-          ))}
-        </div>
-
-        <LibraryTabs reading={reading} completed={completed} wishlist={wishlist} purchased={purchased} initialTab={initialTab} />
+        <LibraryTabs reading={reading} wishlist={wishlist} purchased={purchased} initialTab={initialTab} />
 
         {myProducts.length > 0 ? (
           <div style={{ marginTop: "2.6rem" }}>
             <div className="section-header">
-              <h2>Your creator products</h2>
+              <h2><Glyph e="🎁" /> Your products</h2>
             </div>
             <div className="book-grid-mini">
               {myProducts.map((p) => (

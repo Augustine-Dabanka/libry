@@ -17,14 +17,12 @@ export default function InteractiveReader({
   author,
   story,
   userEmail,
-  sample = false,
 }: {
   bookId: string;
   title: string;
   author: string | null;
   story: IStory;
   userEmail: string | null;
-  sample?: boolean;
 }) {
   const router = useRouter();
   const [idx, setIdx] = useState(0);
@@ -47,8 +45,7 @@ export default function InteractiveReader({
   const progress = atEnd ? 100 : Math.round((idx / Math.max(1, total)) * 100);
 
   async function save(pct: number) {
-    // A preview must not overwrite a reader's saved full-story position.
-    if (!userEmail || sample) return;
+    if (!userEmail) return;
     try {
       const sb = createClient();
       await sb.from("reading_progress").upsert(
@@ -97,21 +94,7 @@ export default function InteractiveReader({
       </div>
 
       <article data-rc-book style={{ maxWidth: 680, margin: "0 auto", padding: "2.5rem clamp(1.1rem,4vw,2rem) 6rem" }}>
-        {atEnd && sample ? (
-          <div style={{ marginTop: "3rem", padding: "2rem 1.5rem", borderRadius: 18, border: `1px solid ${PAL.bar}`, background: "rgba(250,247,242,0.035)", textAlign: "center", fontFamily: "var(--sans)" }}>
-            <div style={{ color: PAL.gold, fontSize: "0.72rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "0.7rem" }}>End of preview</div>
-            <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(1.7rem,4vw,2.3rem)", marginBottom: "0.7rem", color: PAL.fg }}>The story continues.</h1>
-            <p style={{ color: PAL.muted, lineHeight: 1.7, maxWidth: 430, margin: "0 auto 1.3rem" }}>
-              {userEmail ? "Unlock the full story to continue from here." : "Create a free account to continue reading and keep your place."}
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", gap: "0.7rem", flexWrap: "wrap" }}>
-              <a href={userEmail ? `/book/${bookId}` : `/login?next=${encodeURIComponent(`/book/${bookId}`)}`} className="btn btn-gold">
-                {userEmail ? "Unlock full story →" : "Create an account →"}
-              </a>
-              <a href={`/book/${bookId}`} className="btn btn-outline">Story details</a>
-            </div>
-          </div>
-        ) : atEnd ? (
+        {atEnd ? (
           <>
             <div style={{ textAlign: "center", fontFamily: "var(--sans)", fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", color: PAL.gold, marginBottom: "0.5rem" }}>Your ending</div>
             <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(1.8rem,4vw,2.5rem)", textAlign: "center", marginBottom: "1.8rem", color: PAL.fg }}>
