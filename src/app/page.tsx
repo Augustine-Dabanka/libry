@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import LandingHeroExperience from "@/components/LandingHeroExperience";
 import CommunityCover from "@/components/CommunityCover";
 import StoryDiscoverySection from "@/components/StoryDiscoverySection";
-import LandingThemeToggle from "@/components/LandingThemeToggle";
+import LandingNavigation from "@/components/LandingNavigation";
 import BrandMark from "@/components/BrandMark";
 import { allowedRatings } from "@/lib/content";
 import { type Book } from "@/lib/types";
@@ -53,24 +53,17 @@ export default async function Landing() {
         <span>Read. Create. Belong.</span>
       </div>
 
-      <nav className={s.nav} aria-label="Main navigation">
-        <div className={s.navInner}>
-          <a href="/" aria-label="LYBRY home" className={s.brand}><BrandMark /></a>
-          <div className={s.navLinks}>
-            <a href="/catalog">Explore</a>
-            <a href="/comics">Comics</a>
-            <a href="/communities">Communities</a>
-            <a href="/creator">Creator studio</a>
-          </div>
-          <div className={s.navActions}>
-            <LandingThemeToggle />
-            <a href="/login" className={s.login}>Log in</a>
-            <a href="/onboarding" className={s.navCta}>Join LYBRY <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </nav>
+      <LandingNavigation />
 
       <LandingHeroExperience books={shelf.slice(0, 3)} />
+
+      <section className={s.openReading} aria-label="Reading access">
+        <div className={s.openReadingInner}>
+          <span className={s.openReadingMark} aria-hidden="true">01</span>
+          <p><strong>Read first. Join when you're ready.</strong><span>Browse and read published stories without an account. Create one when you're ready to publish, follow creators or join communities.</span></p>
+          <a href="/catalog">Start exploring <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
 
       <StoryDiscoverySection books={shelf} />
 

@@ -60,3 +60,25 @@ html[data-theme="dark"] .lybry-hero__stage-index,html[data-theme="dark"] .lybry-
 .landing-theme-toggle svg{display:block;flex:none}
 html[data-theme="dark"] .landing-theme-toggle{color:#d0c6bb}
 @media(max-width:640px){.landing-theme-toggle span{display:none}.landing-theme-toggle{width:28px;height:36px}}
+
+
+/* Hero actions share visual weight: discovery and creation are equal invitations. */
+.lybry-hero__secondary {
+  min-height: 52px;
+  padding: 0 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid rgba(40, 37, 31, .42);
+  color: #28251f !important;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.lybry-hero__secondary:hover { color: #fffaf4 !important; border-color: var(--hero-accent); background: var(--hero-accent); transform: translateY(-2px); }
+html[data-theme="dark"] .lybry-hero__secondary { color: #F3F0E9 !important; border-color: rgba(243, 240, 233, .38); }
+html[data-theme="dark"] .lybry-hero__secondary:hover { color: #171A1F !important; border-color: #E27A68; background: #E27A68; }
+@media (max-width: 600px) { .lybry-hero__secondary { min-height: 48px; padding: 0 14px; gap: 10px; font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .lybry-hero__secondary { transition: none; } }
