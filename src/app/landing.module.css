@@ -515,3 +515,19 @@
 @media (prefers-reduced-motion: reduce) {
   .pathwayCard, .featureCard, .openReadingInner > a span { transition: none !important; }
 }
+
+
+/* The statement band and footer intentionally remain dark in both themes. */
+.editorialSplit { background: #20242A; color: #F3F0E9; }
+.editorialLabel, .editorialQuote .kicker { color: #D58B72; }
+.editorialLabel span:last-child { color: #A9A198; }
+.editorialBody { border-color: rgba(243,240,233,.2); }
+.editorialBody p { color: #C5BEB5; }
+.editorialBody a { color: #E5A18A; }
+.footer { background: #171A1F; color: #F3F0E9; }
+.footerColumns { border-color: #393630; }
+.footerColumns strong, .footerCta { color: #E5A18A; }
+.footerColumns a, .footerTop > p { color: #C3BBB1; }
+.footerBottom { color: #958B80; }
+html[data-theme="dark"] .editorialSplit { background: #121519; }
+html[data-theme="dark"] .footer { background: #121519; }
