@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import KoalaAvatar from "@/components/KoalaAvatar";
-import SeasonalScene, { useSeason } from "@/components/SeasonalScene";
+import BrandMark from "@/components/BrandMark";
 import { createClient } from "@/lib/supabase/client";
 import { greet } from "@/lib/greeting";
 import { play } from "@/lib/sound";
 
 // The welcome after signing in or up: a sheet of frosted glass over the app,
-// with the reader's koala and the day's greeting. The real page loads
+// with LYBRY's custom mark and the day's greeting. The real page loads
 // underneath, blurred; when it's ready the glass lifts (blur clears, the card
 // floats up and fades) so you land on Home in one continuous motion.
 //
@@ -33,12 +32,16 @@ export function armWelcomeSplash(who?: { name?: string | null; dob?: string | nu
   } catch { /* ignore */ }
 }
 
-type Who = { name: string; dob: string | null; look: unknown };
+type Who = { name: string; dob: string | null };
 
-function SplashHero({ look }: { look: unknown }) {
-  const { season } = useSeason();
-  if (season) return <SeasonalScene />;
-  return <KoalaAvatar look={look} size={124} mood="wave" />;
+function SplashHero() {
+  return (
+    <div className="as-mark" aria-hidden="true">
+      <span className="as-mark-orbit as-mark-orbit-one" />
+      <span className="as-mark-orbit as-mark-orbit-two" />
+      <BrandMark markOnly size={88} />
+    </div>
+  );
 }
 
 export default function AppSplash() {
@@ -54,7 +57,7 @@ export default function AppSplash() {
       // Greeting: what the sign-in page handed over, else ask the database.
       try {
         const raw = sessionStorage.getItem(WELCOME_KEY);
-        if (raw) { const o = JSON.parse(raw); setWho({ name: o.name || "", dob: o.dob ?? null, look: o.look ?? null }); }
+        if (raw) { const o = JSON.parse(raw); setWho({ name: o.name || "", dob: o.dob ?? null }); }
       } catch { /* ignore */ }
       (async () => {
         try {
@@ -62,11 +65,11 @@ export default function AppSplash() {
           const { data: { user } } = await sb.auth.getUser();
           if (!user) return;
           const [p, pv] = await Promise.all([
-            sb.from("profiles").select("full_name, username, avatar").eq("id", user.id).maybeSingle(),
+            sb.from("profiles").select("full_name, username").eq("id", user.id).maybeSingle(),
             sb.from("profile_private").select("date_of_birth").eq("user_id", user.id).maybeSingle(),
           ]);
-          const pd = p.data as { full_name?: string; username?: string; avatar?: unknown } | null;
-          const next: Who = { name: pd?.full_name || pd?.username || "", dob: (pv.data as { date_of_birth?: string } | null)?.date_of_birth ?? null, look: pd?.avatar ?? null };
+          const pd = p.data as { full_name?: string; username?: string } | null;
+          const next: Who = { name: pd?.full_name || pd?.username || "", dob: (pv.data as { date_of_birth?: string } | null)?.date_of_birth ?? null };
           setWho(next);
           try { sessionStorage.setItem(WELCOME_KEY, JSON.stringify(next)); } catch { /* ignore */ }
         } catch { /* keep the generic welcome */ }
@@ -104,12 +107,12 @@ export default function AppSplash() {
   const g = who?.name ? greet(who.name, { dob: who.dob }) : null;
 
   return (
-    <div className="app-splash" role="status" aria-label="Signing you in" aria-hidden={active ? undefined : true}>
+    <div className="app-splash" role="status" aria-label="Opening LYBRY" aria-hidden={active ? undefined : true}>
       <span className="as-orb as-orb-a" aria-hidden="true" />
       <span className="as-orb as-orb-b" aria-hidden="true" />
       <span className="as-orb as-orb-c" aria-hidden="true" />
       <div className="as-glass">
-        {active ? <SplashHero look={who?.look ?? null} /> : null}
+        {active ? <SplashHero /> : null}
         <p className="as-hello" key={g?.line ?? "x"}>
           {g ? <>{g.line}{g.emoji ? <span aria-hidden="true"> {g.emoji}</span> : null}</> : "Welcome to Lybry"}
         </p>
