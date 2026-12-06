@@ -104,7 +104,9 @@ export default async function ReaderPage({
     // Every format follows the same preview rule: guests see a first-chapter
     // sample, even when the title itself is free. Paid readers without
     // ownership receive the same sample before the book-page unlock flow.
-    const interactiveContent = showSample ? firstChapterExcerpt(content).excerpt : content;
+    const preview = firstChapterExcerpt(content);
+    const interactiveContent = showSample ? preview.excerpt : content;
+    const isPreview = showSample && preview.truncated;
     const story = parseInteractive(interactiveContent);
     if (story.chapters.length >= 1) {
       return (
@@ -114,7 +116,7 @@ export default async function ReaderPage({
           author={book.author}
           story={story}
           userEmail={user?.email ?? null}
-          sample={showSample}
+          sample={isPreview}
         />
       );
     }
@@ -129,7 +131,9 @@ export default async function ReaderPage({
       // Apply the same first-chapter preview to guests and readers who have
       // not unlocked a paid title. Never send the complete comic to a sample
       // session, including free comics viewed without an account.
-      const pages = showSample ? firstComicChapter(comic.pages) : comic.pages;
+      const previewPages = firstComicChapter(comic.pages);
+      const pages = showSample ? previewPages : comic.pages;
+      const isPreview = showSample && previewPages.length < comic.pages.length;
       return (
         <ComicReader
           bookId={String(book.id)}
@@ -137,8 +141,8 @@ export default async function ReaderPage({
           author={book.author}
           pages={pages}
           userEmail={user?.email ?? null}
-          sample={showSample}
-          locked={showSample}
+          sample={isPreview}
+          locked={isPreview}
           signedIn={!!user}
           price={book.price}
           defaultMode={defaultComicMode((book as { category?: string | null }).category)}
