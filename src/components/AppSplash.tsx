@@ -11,7 +11,7 @@ import { play } from "@/lib/sound";
 // underneath, blurred; when it's ready the glass lifts (blur clears, the card
 // floats up and fades) so you land on Home in one continuous motion.
 //
-// Shown ONLY right after sign-up / log-in: LoginGate and /auth/callback set a
+// Shown on a first visit and right after sign-up / log-in: LoginGate and /auth/callback set a
 // short-lived `leep_splash` cookie, and the inline script in layout.tsx turns
 // it into <html class="leep-splash"> before the first paint. It stays exactly
 // as long as the page takes to load (at least ~1.2s so it can be read, at most
