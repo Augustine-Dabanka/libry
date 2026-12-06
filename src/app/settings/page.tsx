@@ -67,10 +67,9 @@ export default async function Settings() {
   const sm = await supabase.from("my_profile").select("show_mature").eq("id", user.id).maybeSingle();
   const showMature = sm.data?.show_mature ?? false;
 
-  // Koala + pronouns (0046); guarded so Settings works before the migration.
-  const lk = await supabase.from("profiles").select("avatar, pronouns").eq("id", user.id).maybeSingle();
-  const lookReady = !lk.error;
-  const myLook = lk.data ? (lk.data as { avatar?: unknown }).avatar ?? null : null;
+  // Pronouns (0046); guarded so Settings works before the migration.
+  const lk = await supabase.from("profiles").select("pronouns").eq("id", user.id).maybeSingle();
+  const profileDetailsReady = !lk.error;
   const myPronouns = lk.data ? (lk.data as { pronouns?: string | null }).pronouns ?? null : null;
 
   const cr = await supabase.from("profiles").select("is_creator").eq("id", user.id).maybeSingle();
@@ -95,7 +94,7 @@ export default async function Settings() {
     <>
       {section("Account", "Update your display name or change your password.", <AccountSettings userId={user.id} initialName={displayName} />)}
       {section("Profile photo", "A square photo works best. It's stored on your profile.", <AvatarSettings initialUrl={profile?.avatar_url ?? null} initials={initialsFrom(displayName)} />)}
-      {section("Creator account", isCreator ? "You can publish stories on Lybry." : "You have a reader account. Become a creator to publish.", isCreator ? (
+      {section("Creator account", isCreator ? "You can publish stories on LYBRY." : "You have a reader account. Become a creator to publish.", isCreator ? (
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
           <span className="badge" style={{ background: "color-mix(in srgb, var(--success) 20%, transparent)", color: "var(--success)" }}>Creator ✓</span>
           <a className="btn btn-outline" href="/creator" style={{ padding: "0.4rem 1rem", fontSize: "0.85rem" }}>Open Creator Dashboard →</a>
@@ -109,11 +108,11 @@ export default async function Settings() {
 
   const personal = (
     <>
-      {lookReady ? section("Your bushbaby", "Your bushbaby is your face on Lybry: your profile, comments and shelf. Pronouns show on your profile.", <ProfileLookSettings userId={user.id} initialLook={myLook} initialPronouns={myPronouns} />) : null}
+      {profileDetailsReady ? section("Profile details", "Choose the pronouns shown on your profile. Your profile photo can be changed in General.", <ProfileLookSettings userId={user.id} initialPronouns={myPronouns} />) : null}
       {section("Appearance", "Light, dark, or follow your device. Saved on this device.", <AppearanceMode />)}
       {section("Font style", "Changes headings and buttons. Books keep their reading font. Saved on this device.", <FontStylePicker />)}
       {section("Interface style", "Change how panels, buttons and icons are drawn. Saved on this device.", <InterfaceStylePicker />)}
-      {section("Accent color", "Colors your highlights, progress bars and tabs. The Lybry orange stays on buttons and the logo. Saved on this device.", <AccentPicker />)}
+      {section("Accent color", "Colors your highlights, progress bars and tabs. The LYBRY orange stays on buttons and the logo. Saved on this device.", <AccentPicker />)}
       {section("Genre looks", "Give Lybry the mood of what you read. Full palette in dark mode. Saved on this device.", <LookPicker />)}
       {section("Floating background", "A gentle animation behind the app. Off by default.", <BackgroundPicker />)}
     </>
