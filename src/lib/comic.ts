@@ -76,6 +76,33 @@ export function comicPageCount(c: Comic): number {
   return c.pages.filter((p) => p.kind === "image").length;
 }
 
+/**
+ * Return a safe first-chapter preview for guest and locked reading sessions.
+ * If chapter dividers are present, stop before the second chapter. For older
+ * comics without usable chapter structure, cap the preview at four images.
+ * This helper is shared by the server route so full comic content is never
+ * passed to a preview reader by accident.
+ */
+export function firstComicChapter(pages: ComicPage[]): ComicPage[] {
+  if (!pages.length) return [];
+
+  const dividers = pages.reduce<number[]>((found, page, index) => {
+    if (page.kind === "divider") found.push(index);
+    return found;
+  }, []);
+
+  if (dividers.length >= 2) return pages.slice(0, dividers[1]);
+
+  const preview: ComicPage[] = [];
+  let images = 0;
+  for (const page of pages) {
+    if (page.kind === "image" && images >= 4) break;
+    preview.push(page);
+    if (page.kind === "image") images += 1;
+  }
+  return preview;
+}
+
 
 // Comic reading layouts. "manga" = right to left, page by page.
 export type ComicMode = "scroll" | "pages" | "manga";
