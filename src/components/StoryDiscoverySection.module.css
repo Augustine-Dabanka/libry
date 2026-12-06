@@ -255,3 +255,26 @@
 @media (prefers-reduced-motion: reduce) {
   .featureCover,.featureFallback,.rowCover,.rowArrow { transition: none !important; }
 }
+
+
+/* The discovery shelf is part of the same product, not a separate microsite. */
+.section {
+  --paper: var(--lybry-bg, #F3F0E9);
+  --surface: var(--lybry-surface, #FFFFFF);
+  --ink: var(--lybry-text, #20242A);
+  --muted: var(--lybry-text-muted, #62666B);
+  --body: var(--lybry-text-muted, #62666B);
+  --accent: var(--lybry-accent, #B94738);
+  --line: var(--lybry-border, #DEDAD1);
+  background: var(--paper);
+  color: var(--ink);
+}
+:global(html[data-theme="dark"]) .section {
+  --paper: var(--lybry-bg, #171A1F);
+  --surface: var(--lybry-surface, #22262D);
+  --ink: var(--lybry-text, #F3F0E9);
+  --muted: var(--lybry-text-muted, #B9BDC3);
+  --body: var(--lybry-text-muted, #B9BDC3);
+  --accent: var(--lybry-accent, #E27A68);
+  --line: var(--lybry-border, #373D46);
+}

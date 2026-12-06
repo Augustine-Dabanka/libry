@@ -441,3 +441,98 @@
 @media(prefers-reduced-motion:reduce) {
   .pathwayCard,.featureCard { transition:none; }
 }
+
+
+/* Shared design-system bridge: the marketing surface follows the same live
+   light/dark tokens as the signed-in product without changing its editorial
+   layout, spacing, typography or component architecture. */
+.page {
+  --paper: var(--lybry-bg, #F3F0E9);
+  --surface: var(--lybry-surface, #FFFFFF);
+  --ink: var(--lybry-text, #20242A);
+  --muted: var(--lybry-text-muted, #62666B);
+  --body: var(--lybry-text-muted, #62666B);
+  --accent: var(--lybry-accent, #B94738);
+  --accent-deep: var(--lybry-accent-pressed, #923A30);
+  --line: var(--lybry-border, #DEDAD1);
+  background: var(--paper);
+  color: var(--ink);
+}
+.page .announcement { background: var(--lybry-footer, #EAE6DE); color: var(--lybry-text, #20242A); }
+.page .announcement span:first-child { color: var(--lybry-accent, #B94738); }
+.page .nav { background: var(--lybry-nav, rgba(243,240,233,.94)); }
+.page .hero { background: var(--lybry-surface-raised, #EAE6DE); }
+.page .heroExperience { background: color-mix(in srgb, var(--lybry-surface, #fff) 72%, transparent); border-color: var(--lybry-border, #DEDAD1); }
+.page .secondaryButton { border-color: var(--lybry-border-strong, #C9C4BA); }
+.page .creatorSection { background: var(--lybry-surface-raised, #EAE6DE); }
+.page .communityCard { background: var(--lybry-surface, #fff); border-color: var(--lybry-border, #DEDAD1); }
+.page .footer { background: var(--lybry-bg, #171A1F); color: var(--lybry-text, #F3F0E9); }
+.page :focus-visible { outline: 2px solid var(--lybry-accent, #B94738); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Final section-level token pass for the Agassi-inspired homepage architecture. */
+.aboutSplit { background: var(--lybry-bg, #F3F0E9); }
+.aboutVisual { background: var(--lybry-surface-raised, #EAE6DE); }
+.aboutVisualFallback { color: var(--lybry-text, #20242A); }
+.pathwaysSection { background: var(--lybry-surface-raised, #EAE6DE); }
+.pathwaysHeading > p { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard {
+  color: var(--lybry-text, #20242A);
+  background: var(--lybry-surface, #FFFFFF);
+  border-color: var(--lybry-border, #DEDAD1);
+}
+.pathwayLabel { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard p { color: var(--lybry-text-muted, #62666B); }
+.pathwayCard:hover { box-shadow: var(--lybry-shadow, 0 18px 38px rgba(47,37,28,.1)); }
+.editorialSplit {
+  background: color-mix(in srgb, var(--lybry-text, #20242A) 96%, #000);
+  color: var(--lybry-bg, #F3F0E9);
+}
+.editorialLabel, .editorialQuote .kicker, .editorialBody a { color: var(--lybry-accent, #B94738); }
+.editorialLabel span:last-child, .editorialBody p { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 72%, transparent); }
+.editorialBody { border-color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 20%, transparent); }
+.featuresSection { background: var(--lybry-bg, #F3F0E9); color: var(--lybry-text, #20242A); }
+.featureCard { border-color: var(--lybry-border, #DEDAD1); }
+.featureCard small { color: var(--lybry-text-muted, #62666B); }
+.featureCard p { color: var(--lybry-text-muted, #62666B); }
+.featureCard:hover { background: color-mix(in srgb, var(--lybry-accent, #B94738) 5%, var(--lybry-surface, #fff)); }
+.footer {
+  background: color-mix(in srgb, var(--lybry-text, #20242A) 96%, #000);
+  color: var(--lybry-bg, #F3F0E9);
+}
+.footerColumns { border-color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 18%, transparent); }
+.footerColumns strong, .footerCta { color: var(--lybry-accent, #B94738); }
+.footerColumns a, .footerTop > p { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 76%, transparent); }
+.footerBottom { color: color-mix(in srgb, var(--lybry-bg, #F3F0E9) 58%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .pathwayCard, .featureCard, .openReadingInner > a span { transition: none !important; }
+}
+
+
+/* The statement band and footer intentionally remain dark in both themes. */
+.editorialSplit { background: #20242A; color: #F3F0E9; }
+.editorialLabel, .editorialQuote .kicker { color: #D58B72; }
+.editorialLabel span:last-child { color: #A9A198; }
+.editorialBody { border-color: rgba(243,240,233,.2); }
+.editorialBody p { color: #C5BEB5; }
+.editorialBody a { color: #E5A18A; }
+.footer { background: #171A1F; color: #F3F0E9; }
+.footerColumns { border-color: #393630; }
+.footerColumns strong, .footerCta { color: #E5A18A; }
+.footerColumns a, .footerTop > p { color: #C3BBB1; }
+.footerBottom { color: #958B80; }
+html[data-theme="dark"] .editorialSplit { background: #121519; }
+html[data-theme="dark"] .footer { background: #121519; }
+
+
+/* Keep the public footer's deliberate dark treatment despite the page token bridge. */
+.page .footer { background: #171A1F; color: #F3F0E9; }
+html[data-theme="dark"] .page .footer { background: #121519; color: #F3F0E9; }

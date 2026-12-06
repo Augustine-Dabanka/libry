@@ -52,7 +52,7 @@ export default async function Landing() {
   return (
     <main className={s.page}>
       <div className={s.announcement}>
-        <span>READ WITHOUT AN ACCOUNT</span>
+        <span>READ PUBLISHED STORIES WITHOUT AN ACCOUNT</span>
         <span className={s.announcementDivider} />
         <span>Discover stories · Create worlds · Find your people</span>
       </div>
