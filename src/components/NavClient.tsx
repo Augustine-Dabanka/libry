@@ -221,6 +221,7 @@ export default function NavClient({
                       <h6>Formats</h6>
                       <a href="/search"><LibryIcon name="search" size={16} /> Search</a>
                       <a href="/comics"><LibryIcon name="comics" size={16} /> Comics</a>
+                      <a href="/worlds">LYBRY Universe</a>
                       <a href="/catalog?type=Interactive"><LibryIcon name="interactive" size={16} /> Interactive</a>
                       <a href="/catalog?free=1">Free to read</a>
                       <a href="/catalog?paid=1">Premium</a>
@@ -307,6 +308,7 @@ export default function NavClient({
                 </div>
                 <a href="/home">Home</a>
                 <a href="/my-library">My Library</a>
+                <a href="/worlds">LYBRY Universe</a>
                 <a href="/achievements">Achievements</a>
                 <a href="/wallet">Wallet</a>
                 <a href="/creator">Creator Dashboard</a>
@@ -360,6 +362,7 @@ export default function NavClient({
                 <a href="/achievements">Achievements</a>
                 <a href="/notifications">Notifications{notifN > 0 ? ` (${notifN})` : ""}</a>
                 <a href="/my-library?tab=wishlist">Wishlist{wishN > 0 ? ` (${wishN})` : ""}</a>
+                <a href="/worlds">LYBRY Universe</a>
                 <a href="/wallet">Wallet</a>
                 <a href="/creator">Write / Creator</a>
                 <a href="/unlimited">Lybry Unlimited</a>
