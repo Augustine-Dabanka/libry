@@ -17,6 +17,7 @@ import { rankBooks, type BookSignals } from "@/lib/ranking";
 
 import Glyph from "@/components/Glyph";
 import SmartGreeting from "@/components/SmartGreeting";
+import HomeDispatch from "@/components/HomeDispatch";
 // Shelves are horizontal carousels now (compact cards, snap-scroll) so several
 // categories fit on one mobile screen. The .section wrapper keeps the gutter.
 function Shelf({ title, books, href = "/catalog" }: { title: string; books: Book[]; href?: string }) {
@@ -369,6 +370,8 @@ export default async function Home() {
           </div>
         </Reveal>
       ) : null}
+
+      <HomeDispatch />
 
       {books.length === 0 ? (
         <section className="section" style={{ paddingTop: "1.5rem" }}>
