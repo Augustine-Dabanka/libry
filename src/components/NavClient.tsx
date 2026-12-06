@@ -341,7 +341,11 @@ export default function NavClient({
             <LibryIcon name="search" size={20} />
           </a>
 
-          <button type="button" className="nav-icon-btn" onClick={toggleTheme} title={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-label={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>\n            {activeTheme === "dark" ? <Moon size={20} strokeWidth={1.8} /> : <Sun size={20} strokeWidth={1.8} />}\n          </button>\n\n          <button type="button" className="nav-icon-btn" title="Cart" aria-label={`Cart, ${cartN} item${cartN === 1 ? "" : "s"}`} onClick={openCart} style={{ position: "relative" }}>
+          <button type="button" className="nav-icon-btn" onClick={toggleTheme} title={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-label={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+            {activeTheme === "dark" ? <Moon size={20} strokeWidth={1.8} /> : <Sun size={20} strokeWidth={1.8} />}
+          </button>
+
+          <button type="button" className="nav-icon-btn" title="Cart" aria-label={`Cart, ${cartN} item${cartN === 1 ? "" : "s"}`} onClick={openCart} style={{ position: "relative" }}>
             <Icon name="cart" />
             {cartN > 0 ? <span className="badge-count" style={{ position: "absolute", top: -4, right: -4 }}>{cartN}</span> : null}
           </button>
