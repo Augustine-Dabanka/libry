@@ -2986,3 +2986,16 @@ body {
   .navbar .logo { font-size: 1.28rem; }
   .mobtabs { padding-left: 2px; padding-right: 2px; }
 }
+
+
+/* Keep the floating help mascot clear of the five-item mobile tab bar. */
+@media (max-width: 900px) {
+  body.has-mobtabs .hb-wrap {
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-mobtabs .hb-panel {
+    max-height: min(62dvh, 520px);
+    overflow-y: auto;
+  }
+}
