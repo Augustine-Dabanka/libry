@@ -82,3 +82,35 @@ html[data-theme="dark"] .lybry-hero__secondary { color: #F3F0E9 !important; bord
 html[data-theme="dark"] .lybry-hero__secondary:hover { color: #171A1F !important; border-color: #E27A68; background: #E27A68; }
 @media (max-width: 600px) { .lybry-hero__secondary { min-height: 48px; padding: 0 14px; gap: 10px; font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { .lybry-hero__secondary { transition: none; } }
+
+
+/* Responsive hardening: compact phones, foldable cover displays and tablets. */
+@media (max-width: 600px) {
+  .lybry-hero__actions { align-items: stretch; gap: 10px; }
+  .lybry-hero__primary, .lybry-hero__secondary { min-width: 0; }
+  .lybry-hero__art-topline, .lybry-hero__art-foot { flex-wrap: wrap; row-gap: 8px; }
+  .lybry-hero__stage { min-height: clamp(330px, 92vw, 410px); }
+  .lybry-hero__bottomline { padding: 0 14px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .lybry-hero__masthead { gap: 7px; padding-left: 14px; padding-right: 14px; font-size: 6px; letter-spacing: .07em; }
+  .lybry-hero__grid { padding-left: 16px; padding-right: 16px; }
+  .lybry-hero__copy h1 { font-size: clamp(48px, 15vw, 58px); }
+  .lybry-hero__actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lybry-hero__primary, .lybry-hero__secondary { width: 100%; min-height: 48px; justify-content: space-between; padding-left: 15px; padding-right: 15px; }
+  .lybry-hero__stage { min-height: 330px; }
+  .lybry-hero__book--featured { width: 126px; left: 29%; top: 19%; }
+  .lybry-hero__book--second { width: 104px; left: 3%; top: 30%; }
+  .lybry-hero__book--third { width: 98px; right: 2%; top: 37%; }
+  .lybry-hero__stage-index { font-size: 7px; }
+  .lybry-hero__stage-coordinate { font-size: 5px; }
+  .lybry-hero__art-topline, .lybry-hero__art-foot { font-size: 6px; letter-spacing: .05em; }
+  .lybry-hero__bottomline { gap: 8px; font-size: 5px; letter-spacing: .06em; }
+}
+@media (min-width: 601px) and (max-width: 980px) {
+  .lybry-hero__grid { padding-left: clamp(24px, 5vw, 48px); padding-right: clamp(24px, 5vw, 48px); }
+  .lybry-hero__stage { min-height: clamp(420px, 58vw, 540px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lybry-hero__book { animation: none !important; }
+}
