@@ -152,7 +152,6 @@
 .root {
   --paper: var(--charcoal);
   --ink: var(--ivory);
-  --muted: var(--muted);
   --line: var(--border);
   --coral: var(--gold);
   --coral-dark: var(--gold-shade);
